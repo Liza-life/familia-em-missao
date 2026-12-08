@@ -197,6 +197,7 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.3p
 .mc-due{font-size:1.35rem;font-weight:900;margin:10px 0 6px}
 .mc-badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.78rem;font-weight:800;background:var(--accent-soft);color:var(--text)}
 .mc-badge.ok{background:rgba(24,166,106,.16);color:var(--success)}.mc-badge.late{background:rgba(220,38,38,.14);color:var(--danger)}.mc-badge.soon{background:rgba(245,158,11,.18);color:var(--text)}
+.mc-paidline{font-size:.86rem;color:var(--muted)}
 .mc-pos{color:var(--success);font-weight:800}.mc-neg{color:var(--danger);font-weight:800}
 #mcmTaskWrap[hidden]{display:none!important}
 .mc-item .right{flex-wrap:wrap;justify-content:flex-end;gap:6px}
@@ -20161,7 +20162,8 @@ mcTask: 'Tarefa', mcDate: 'Data', mcNote: 'Observação', mcDesc: 'Descrição',
 mcDeleteConfirm: 'Excluir este lançamento? Os pontos e o dinheiro serão devolvidos.', mcInvalid: 'Escolha a criança e a data e informe pontos ou dinheiro.',
 mcAdded: 'Lançamento adicionado.', mcSaved: 'Lançamento atualizado.', mcDeleted: 'Lançamento excluído.',
 mcRecalc: 'Ao editar ou excluir, os pontos e o cofrinho da criança são recalculados.', mcDupConfirm: '{name} já tem esta tarefa nesse dia. Adicionar mesmo assim?',
-mcFixedHere: 'Este tipo de lançamento só pode mudar de data. Para alterar pontos, exclua e lance de novo na tela de origem.', mcOriginOnly: 'só pela tela de origem'
+mcFixedHere: 'Este tipo de lançamento só pode mudar de data. Para alterar pontos, exclua e lance de novo na tela de origem.', mcOriginOnly: 'só pela tela de origem',
+mcMonthTotal: 'Total do mês', mcPaidOn: 'Pago em {date}: {amount}', mcLeft: 'Falta pagar'
 },
 en: {
 navClosing: 'Month closing', title_fechamento: 'Month closing', sub_fechamento: 'Go back to any week or month, fix entries and see how much to pay.',
@@ -20179,7 +20181,8 @@ mcTask: 'Task', mcDate: 'Date', mcNote: 'Note', mcDesc: 'Description', mcPts: 'P
 mcDeleteConfirm: 'Delete this entry? The points and money will be returned.', mcInvalid: 'Choose the child and date and enter points or money.',
 mcAdded: 'Entry added.', mcSaved: 'Entry updated.', mcDeleted: 'Entry deleted.',
 mcRecalc: 'When you edit or delete, the child\'s points and piggy bank are recalculated.', mcDupConfirm: '{name} already has this task on that day. Add anyway?',
-mcFixedHere: 'This type of entry can only change date. To change points, delete it and log it again from its own screen.', mcOriginOnly: 'from its own screen only'
+mcFixedHere: 'This type of entry can only change date. To change points, delete it and log it again from its own screen.', mcOriginOnly: 'from its own screen only',
+mcMonthTotal: 'Month total', mcPaidOn: 'Paid on {date}: {amount}', mcLeft: 'Left to pay'
 },
 es: {
 navClosing: 'Cierre del mes', title_fechamento: 'Cierre del mes', sub_fechamento: 'Vuelve a cualquier semana o mes, corrige registros y mira cuánto pagar.',
@@ -20197,7 +20200,8 @@ mcTask: 'Tarea', mcDate: 'Fecha', mcNote: 'Nota', mcDesc: 'Descripción', mcPts:
 mcDeleteConfirm: '¿Eliminar este registro? Se devolverán los puntos y el dinero.', mcInvalid: 'Elige el niño/a y la fecha e indica puntos o dinero.',
 mcAdded: 'Registro añadido.', mcSaved: 'Registro actualizado.', mcDeleted: 'Registro eliminado.',
 mcRecalc: 'Al editar o eliminar, se recalculan los puntos y la hucha del niño/a.', mcDupConfirm: '{name} ya tiene esta tarea ese día. ¿Añadir de todos modos?',
-mcFixedHere: 'Este tipo de registro solo puede cambiar de fecha. Para cambiar los puntos, elimínalo y regístralo de nuevo en su pantalla.', mcOriginOnly: 'solo desde su pantalla'
+mcFixedHere: 'Este tipo de registro solo puede cambiar de fecha. Para cambiar los puntos, elimínalo y regístralo de nuevo en su pantalla.', mcOriginOnly: 'solo desde su pantalla',
+mcMonthTotal: 'Total del mes', mcPaidOn: 'Pagado el {date}: {amount}', mcLeft: 'Falta pagar'
 },
 it: {
 navClosing: 'Chiusura del mese', title_fechamento: 'Chiusura del mese', sub_fechamento: 'Torna a qualsiasi settimana o mese, correggi le voci e vedi quanto pagare.',
@@ -20215,7 +20219,8 @@ mcTask: 'Compito', mcDate: 'Data', mcNote: 'Nota', mcDesc: 'Descrizione', mcPts:
 mcDeleteConfirm: 'Eliminare questa voce? I punti e il denaro verranno restituiti.', mcInvalid: 'Scegli il bambino/a e la data e inserisci punti o denaro.',
 mcAdded: 'Voce aggiunta.', mcSaved: 'Voce aggiornata.', mcDeleted: 'Voce eliminata.',
 mcRecalc: 'Quando modifichi o elimini, i punti e il salvadanaio del bambino/a vengono ricalcolati.', mcDupConfirm: '{name} ha già questo compito in quel giorno. Aggiungere comunque?',
-mcFixedHere: 'Questo tipo di voce può cambiare solo data. Per cambiare i punti, eliminala e registrala di nuovo dalla sua schermata.', mcOriginOnly: 'solo dalla sua schermata'
+mcFixedHere: 'Questo tipo di voce può cambiare solo data. Per cambiare i punti, eliminala e registrala di nuovo dalla sua schermata.', mcOriginOnly: 'solo dalla sua schermata',
+mcMonthTotal: 'Totale del mese', mcPaidOn: 'Pagato il {date}: {amount}', mcLeft: 'Resta da pagare'
 },
 de: {
 navClosing: 'Monatsabschluss', title_fechamento: 'Monatsabschluss', sub_fechamento: 'Geh zu jeder Woche oder jedem Monat zurück, korrigiere Einträge und sieh, wie viel zu zahlen ist.',
@@ -20233,7 +20238,8 @@ mcTask: 'Aufgabe', mcDate: 'Datum', mcNote: 'Notiz', mcDesc: 'Beschreibung', mcP
 mcDeleteConfirm: 'Diesen Eintrag löschen? Punkte und Geld werden zurückgegeben.', mcInvalid: 'Kind und Datum wählen und Punkte oder Geld eingeben.',
 mcAdded: 'Eintrag hinzugefügt.', mcSaved: 'Eintrag aktualisiert.', mcDeleted: 'Eintrag gelöscht.',
 mcRecalc: 'Beim Bearbeiten oder Löschen werden Punkte und Sparschwein des Kindes neu berechnet.', mcDupConfirm: '{name} hat diese Aufgabe an dem Tag schon. Trotzdem hinzufügen?',
-mcFixedHere: 'Bei dieser Art von Eintrag lässt sich nur das Datum ändern. Um Punkte zu ändern, lösche ihn und erfasse ihn auf seinem eigenen Bildschirm neu.', mcOriginOnly: 'nur auf seinem Bildschirm'
+mcFixedHere: 'Bei dieser Art von Eintrag lässt sich nur das Datum ändern. Um Punkte zu ändern, lösche ihn und erfasse ihn auf seinem eigenen Bildschirm neu.', mcOriginOnly: 'nur auf seinem Bildschirm',
+mcMonthTotal: 'Monatssumme', mcPaidOn: 'Gezahlt am {date}: {amount}', mcLeft: 'Noch zu zahlen'
 },
 zh: {
 navClosing: '月度结算', title_fechamento: '月度结算', sub_fechamento: '可回到任意一周或一个月，修改记录，并查看应付金额。',
@@ -20251,7 +20257,8 @@ mcTask: '任务', mcDate: '日期', mcNote: '备注', mcDesc: '说明', mcPts: '
 mcDeleteConfirm: '删除这条记录吗？积分和金额将被退回。', mcInvalid: '请选择孩子和日期，并填写积分或金额。',
 mcAdded: '记录已添加。', mcSaved: '记录已更新。', mcDeleted: '记录已删除。',
 mcRecalc: '编辑或删除后，孩子的积分和存钱罐会重新计算。', mcDupConfirm: '{name} 当天已有这个任务。仍要添加吗？',
-mcFixedHere: '这类记录只能修改日期。要改积分，请删除后在原来的页面重新记录。', mcOriginOnly: '只能在原页面操作'
+mcFixedHere: '这类记录只能修改日期。要改积分，请删除后在原来的页面重新记录。', mcOriginOnly: '只能在原页面操作',
+mcMonthTotal: '本月合计', mcPaidOn: '{date} 已发放：{amount}', mcLeft: '尚未发放'
 },
 zht: {
 navClosing: '月度結算', title_fechamento: '月度結算', sub_fechamento: '可回到任一週或一個月，修改記錄，並查看應付金額。',
@@ -20269,10 +20276,112 @@ mcTask: '任務', mcDate: '日期', mcNote: '備註', mcDesc: '說明', mcPts: '
 mcDeleteConfirm: '刪除這筆記錄嗎？積分和金額將被退回。', mcInvalid: '請選擇孩子和日期，並填寫積分或金額。',
 mcAdded: '記錄已新增。', mcSaved: '記錄已更新。', mcDeleted: '記錄已刪除。',
 mcRecalc: '編輯或刪除後，孩子的積分和存錢筒會重新計算。', mcDupConfirm: '{name} 當天已有這個任務。仍要新增嗎？',
-mcFixedHere: '這類記錄只能修改日期。要改積分，請刪除後在原來的頁面重新記錄。', mcOriginOnly: '只能在原頁面操作'
+mcFixedHere: '這類記錄只能修改日期。要改積分，請刪除後在原來的頁面重新記錄。', mcOriginOnly: '只能在原頁面操作',
+mcMonthTotal: '本月合計', mcPaidOn: '{date} 已發放：{amount}', mcLeft: '尚未發放'
 }
 };
 Object.keys(V100_TEXT).forEach(l => { if (I18N[l]) Object.assign(I18N[l], V100_TEXT[l]); });
+
+/* ---------- japonês (ja): núcleo do app; o restante cai para o inglês ---------- */
+I18N.ja = {
+appTitle: '家族ミッション — タスクとごほうび', tagline: 'タスク・ポイント・ごほうび', savedLocally: 'データはこのブラウザに保存されます。', language: '言語', print: '印刷', quickTask: 'クイックタスク', mode: 'モード', modeParent: '保護者', modeChild: '子ども', lockNow: '今すぐロック', locked: '保護者エリアをロックしました。',
+navHome: 'ホーム', navTasks: 'タスク', navRewards: 'ごほうび', navPiggy: '貯金箱', navValues: '金額設定', navFinance: '収支レポート', navCalculator: '計算機', navCalendar: 'カレンダー', navNotes: 'ひみつのメッセージ', navAnalysis: '家族の分析', navBehavior: '行動', navPremium: '承認と目標', navParents: '保護者エリア', navSettings: '設定',
+title_dashboard: '家族ダッシュボード', sub_dashboard: '子どもたちの成長を見守りましょう。', title_tarefas: 'タスク', sub_tarefas: '今日のミッションを作って記録します。', title_recompensas: 'ごほうび', sub_recompensas: 'ポイントを特別な時間と交換します。', title_cofrinho: '貯金箱', sub_cofrinho: '整理整頓とお金の責任を学びます。', title_valores: 'ポイントとタスクの金額', sub_valores: '1ポイントと各タスクの金額を決めます。', title_financeiro: '収支レポート', sub_financeiro: '子どもごと・タスクごとの合計です。', title_calculadora: 'ポイント計算機', sub_calculadora: 'ポイントをお金に換算し、タスクを試算します。', title_calendario: 'カレンダー', sub_calendario: '日ごとの活動履歴を見ます。', title_recados: 'ひみつのメッセージ', sub_recados: '子どもから届いた内緒のメッセージです。', subNotesChild: '保護者だけが読めることを書いてみましょう。', title_analise: '家族の分析', sub_analise: '子どもごとの成長・習慣・進み具合を見ます。', title_comportamento: '行動', sub_comportamento: 'メモ、ボーナス、ペナルティを記録します。', title_premium: '承認と目標', sub_premium: '承認、目標、レベル、スケジュール、同期。', title_pais: '保護者エリア', sub_pais: '大切な設定、バックアップ、全履歴。', title_configuracoes: '設定', sub_configuracoes: 'ご家族に合わせてアプリを調整します。',
+pts: 'pt', points: 'ポイント', year: '歳', years: '歳', levelShort: 'レベル', goalLabel: '目標', today: '今日', of: '/', daysN: '{n}日', optional: '任意',
+kpiToday: '今日完了したタスク', kpiPoints: '累計ポイント', kpiWeekRate: '今週の達成率', todayMissions: '今日のミッション', latestAchievements: '最近の成果', missionsToday: '今日のミッション', moreMissions: '件のミッション', allDone: '全部おわりました！残りのミッションはありません。🎉', noAchievements: '成果はここに表示されます。', pendingBanner: '承認待ちのリクエストが{n}件あります。', reviewNow: '今すぐ確認', nextReward: '次のごほうび', canRedeem: '交換できます！', missingPts: 'あと{n}pt', profileOf: '{name}のプロフィール',
+dailyMissions: '今日のミッション', registeredTasks: '登録済みのタスク', newTask: '新しいタスク', editTask: 'タスクを編集', child: '子ども', note: 'メモ', notePlaceholder: '例：言われなくてもできた', frequencyHint: '毎日：1日1回 · 毎週：週1回 · 1回のみ：回数制限なし。', noTasksForChild: 'この子のタスクはありません。', noTasks: 'タスクが登録されていません。',
+markDone: '完了', awaitingApproval: '承認待ち', doneToday: '今日は完了', doneWeek: '今週は完了', notToday: '今日はなし', approve: '承認', reject: '却下', undo: '元に戻す', edit: '編集', delete: '削除', save: '保存', cancel: 'キャンセル', confirm: '確認', close: '閉じる', back: '戻る', next: '次へ', finish: '完了', enter: '入る',
+freqDaily: '毎日', freqWeekly: '毎週', freqOneOff: '1回のみ', everyDay: '毎日', forLabel: '対象', allChildren: 'みんな', needsApproval: '承認が必要', taskValue: 'タスクの金額', taskRemoved: '削除されたタスク', name: '名前', icon: 'アイコン', frequency: '頻度', time: '時刻', weekDays: '曜日', weekDaysHint: '選ばなければ毎日です。', assignTo: 'このタスクは誰の？', assignHint: '選ばなければ全員です。', cashPerPoint: '1ポイントあたり(R$)', fixedExtra: '固定の追加額(R$)', taskValuePreview: '1回完了するごとに貯金箱に{value}が入ります。', requireApproval: '保護者の承認が必要', requireApprovalHint: '子どもモードでは、承認されて初めてタスクが記録されます。', taskNamePh: '例：おもちゃを片づける',
+rewardStore: 'ごほうびショップ', newReward: '新しいごほうび', editReward: 'ごほうびを編集', redeemReward: 'ごほうびと交換', reward: 'ごほうび', redeemNow: '今すぐ交換', myRequests: 'わたしのリクエスト', askReward: 'お願いする', requested: 'リクエスト済み', noRequests: 'まだリクエストはありません。', noRewards: 'ごほうびが登録されていません。', costPoints: '必要ポイント', rewardNamePh: '例：映画を選ぶ', chooseChildReward: '子どもとごほうびを選んでください。', redeemConfirm: '{name}の「{reward}」を{n}ptで交換しますか？', redeemed: 'ごほうびと交換しました！', requestSent: '保護者にリクエストを送りました。', alreadyRequested: 'このごほうびはすでにお願い済みです。', notEnoughPoints: 'ポイントが足りません。', notEnoughPointsName: '{name}はまだポイントが足りません。', rewardRequest: 'ごほうびのリクエスト', redeemedX: '交換：{name}',
+movePiggy: '貯金箱の入出金', type: '種類', add: '入金', withdraw: '出金', amountBRL: '金額(R$)', description: '内容', piggyNotePh: '例：おばあちゃんからのプレゼント', saveMovement: '入出金を保存', piggyGoals: '貯金の目標', piggyHistory: '貯金箱の履歴', currentPiggy: '貯金箱の残高', noPiggyHistory: '入出金の記録はありません。', movementSaved: '入出金を保存しました。', insufficientPiggy: '貯金箱のお金が足りません。', validValue: '正しい金額を入力してください。', piggySource_manual: '手動の入出金', piggySource_task: 'タスク完了', piggySource_behavior: '行動',
+noGoals: '目標がありません。', goalDone: '目標達成！', goalValue: '目標金額(R$)', goalName: '目標の名前', goalNamePh: '例：自転車', addGoal: '目標を追加', goalInvalid: '子ども、名前、目標金額を入力してください。', deleteGoalConfirm: 'この目標を削除しますか？',
+valuesHero: 'がんばりを学びに変えよう', valuesHeroSub: '1ポイントと各タスクが貯金箱でいくらになるかを決めます。', defaultPointValue: '1ポイントの標準金額(R$)', defaultPointHint: 'タスクを完了すると、お金が自動的に貯金箱に入ります。', valuesPerTask: 'タスクごとの金額', valuesPerTaskHint: '「1ポイントあたり(R$)」を空にすると標準金額を使います。', saveValues: '金額を保存', valuesSaved: '金額を保存しました。',
+lastActivity: '最後の活動', tasksDone: '完了したタスク', pointsEarned: '獲得ポイント', earnedTasks: 'タスクで稼いだ額', piggyBalance: '貯金箱の残高', approvedRejected: '承認 / 却下', pending: '保留中', earned7: '7日間の獲得', lostTotal: '減額', task: 'タスク', times: '回数', pointsPerTime: '1回のポイント', valuePerTime: '1回の金額', totalPoints: '合計ポイント', totalValue: '合計金額', lastTime: '最後の日', noTasksYet: '完了したタスクはまだありません。',
+calcTitle: 'ポイント計算機', calcHint: 'ポイントがお金でいくらになるか確認します。', pointsQty: 'ポイント数', taskOptional: 'タスク（任意）', noTask: 'タスクなし', estimatedValue: '概算金額', calcDetail: '標準金額：1ポイント{ppp}。', calcDetailTask: '1ポイント{ppp} + 固定{fixed}。', reverseCalc: '目標額を貯めるには何ポイント必要？', reverseResult: '{value}を貯めるには約{n}ポイント必要です。',
+calMonthTasks: '今月のタスク', calActiveDays: '活動した日', calTop: '今月のがんばり屋', calPoints: '獲得ポイント', myProfile: 'わたしのプロフィール', calMsgTitle: '小さな行動が大きな成果に！', calMsgText: 'タスクを終えるたびに、カレンダーがカラフルになります。', activity: '件の活動', activities: '件の活動', dayActivities: '{date}の活動', noActivityDay: 'この日は活動がありません。',
+myNote: 'わたしのひみつのメッセージ', myNoteHint: 'ここは、気持ちをゆっくり伝える場所です。読めるのは保護者だけです。', myNoteLabel: '何を伝えたいですか？', myNotePh: '何があったか、どう感じたかを書いてね…', sendNote: '保護者にメッセージを送る', noteSent: '気持ちを込めて送りました。💌', notesSentCount: 'これまでに{n}件のメッセージを送りました。', writeFirst: '先に何か書いてください。', childNotes: '子どもからのメッセージ', childNotesHint: 'メッセージの中身は保護者モードでのみ表示されます。', markAllRead: 'すべて既読にする', markRead: '既読', unread: '新着', noNotes: 'まだメッセージはありません。', deleteNoteConfirm: 'このメッセージを削除しますか？',
+overallScore: '総合スコア', scoreExcellent: 'すばらしい', scoreGood: 'とても良い', scoreGrowing: '成長中', scoreNeeds: '要注意', frequency30: '達成の頻度（30日）', completed: '完了', rejected: '却下', streak: '連続日数', notesSent: '送信メッセージ', last30: '過去30日', completionRate: 'タスクの達成率', topTasks: 'よく完了したタスク', notEnoughData: 'まだデータが足りません。', medals: 'メダル', growing: '成長中', bestWeek: 'ベストな週', timeline: 'タイムライン', noRecords: '記録はありません。', smartAnalysis: 'かんたん分析',
+smart1: '{name}のスコアは{score}/10（{label}）です。30日間の達成率は{rate}%です。', smart2: '一番の得意な習慣は「{task}」です。', smartNoData: '習慣のデータがまだ足りません。', smart3bad: '却下されたタスクについて、話し合ってみましょう。', smart3good: '一貫した声かけと、達成しやすい目標で、成長を支えましょう。',
+newObservation: '新しいメモ', positive: '良い行動 / ボーナス', negative: '注意 / ペナルティ', observation: 'メモ', observationPh: '見かけた行動を書いてください', pointsAdjust: 'ポイントの調整', moneyAdjust: 'お金の調整(R$)', saveObservation: 'メモを保存', observationSaved: 'メモを記録しました。', observations: '行動のメモ', noObservations: 'メモはありません。', behaviorNote: '行動メモ', lossTitle: 'ポイントとお金の減額', lossReason: '理由', lossReasonPh: '例：言うことを聞かなかった', applyLoss: '減額する', lossApplied: '減額しました。', lossNoReason: '減額の理由を入力してください。', lossNothing: '減らすポイントかお金を入力してください。', lossConfirm: '{name}から{pts}ptと{money}を減らしますか？',
+summary7: '過去7日間の収支まとめ', days7: '7日間', gained: '獲得', lost: '減額', approvals: '承認待ち', noApprovals: '承認待ちのリクエストはありません。', noNote: 'メモなし', rejectReason: '却下の理由', approved: '承認しました！', duplicateApproval: 'このタスクはこの期間にすでに完了しています。リクエストは自動的に却下されました。', levelsTitle: '連続記録・レベル・メダル', noMedals: 'メダルはまだありません', agenda: 'タスクのスケジュール', approval: '承認', automatic: '自動', report7: '過去7日間のタスク',
+accountSync: '家族アカウントと同期', familyEmail: '家族のメールアドレス', localPassword: 'ローカルのパスワード', createPassword: 'パスワードを作成', saveAccount: 'ローカルアカウントを保存', exportSync: '同期ファイルを書き出す', importSync: '同期ファイルを読み込む', accountInvalid: '正しいメールアドレスと、4文字以上のパスワードを入力してください。', accountSaved: 'ローカルアカウントを保存しました。', syncNote: '別の端末にデータを移すには、ここで書き出して、もう一方で読み込みます。端末間の自動同期にはオンラインのサーバーが必要です。',
+status_pending: '保留中', status_approved: '承認済み', status_rejected: '却下', status_reverted: '取り消し済み', adjustPoints: 'ポイントを調整', reason: '理由', reasonPh: '例：行動へのボーナス', applyAdjust: '調整を適用', adjustSaved: '調整を適用しました。', enterPoints: 'ポイントを入力してください（プラスまたはマイナス）。', manualAdjustment: '手動調整',
+dataSecurity: 'データとセキュリティ', exportBackup: 'バックアップを書き出す', importBackup: 'バックアップを読み込む', resetData: '初期データに戻す', backupTip: 'ヒント：毎週バックアップを書き出して、ドライブやメッセージアプリに保管しましょう。', fullHistory: '全履歴', date: '日付', money: 'お金', noHistory: '履歴はありません。', typeTask: 'タスク', typeReward: 'ごほうび', typeAdjust: '調整', typeBehavior: '行動', exported: 'バックアップを書き出しました。', imported: 'バックアップを読み込みました。', invalidBackup: 'バックアップファイルが正しくありません。', importConfirm: 'このファイルを読み込むと、現在のデータはすべて置き換わります。続けますか？', resetConfirm: '現在のデータがすべて消えます（パスワードと言語は残ります）。続けますか？', resetDone: '初期データに戻しました。',
+generalSettings: '基本設定', familyName: '家族の名前', defaultGoal: '標準のポイント目標', newPin: '新しい保護者パスワード', confirmPin: '新しいパスワードの確認', pinRule: '空欄のままなら今のパスワードを使います。4〜6桁の数字にしてください。', saveSettings: '設定を保存', settingsSaved: '設定を保存しました。', reviewWelcome: 'ようこそ画面をもう一度見る',
+childrenProfiles: '子どものプロフィール', addChild: '子どもを追加', editProfile: 'プロフィールを編集', childName: '子どもの名前', childNamePh: '例：さくら', age: '年齢', goal: 'ポイント目標', emoji: 'アイコン / 絵文字', accentColor: 'プロフィールの色', progressColor: 'バーの色', photo: '写真', choosePhoto: '写真を選ぶ', removePhoto: '写真を削除', changePhoto: '写真を変更', removePhotoConfirm: '写真を削除して絵文字に戻しますか？', photoUpdated: '写真を更新しました。', invalidImage: '画像ファイルを選んでください。', largeImage: '画像が大きすぎます（最大15MB）。', childAdded: 'プロフィールを追加しました。', minOneChild: 'プロフィールは最低1つ必要です。', deleteChildConfirm: '{name}のプロフィールと、すべての履歴を削除しますか？', deleted: '削除しました。', saved: '保存しました。', enterName: '名前を入力してください。', invalidPoints: '正しいポイント数を入力してください。',
+palette: 'アプリの配色', paletteHint: 'サイドバーとメインのボタンの色を変えます。', applyColors: '選んだ色を適用', restorePalette: '元の配色に戻す', paletteApplied: '配色を適用しました。', color_sidebar1: 'サイドバー — 開始色', color_sidebar2: 'サイドバー — 終了色', color_btn1: 'ボタン — 開始色', color_btn2: 'ボタン — 終了色', theme_purple: 'クラシックパープル', theme_ocean: 'オーシャンブルー', theme_forest: 'ネイチャーグリーン', theme_sunset: 'サンセット', theme_rose: 'ハッピーピンク', theme_dark: 'モダンナイト', useChildColor: 'この子の色をアプリに使う', useChildColorHint: 'サイドバーとボタンに色を反映します。', childThemeApplied: 'プロフィールの色を適用しました。',
+currentPoints: '現在のポイント', recentActivity: '最近の活動', noActivity: '活動の記録はありません。', pinTitle: '保護者パスワード', parentModeTitle: '保護者モードに入る', pinLabel: '保護者パスワードを入力してください', pinPlaceholder: '4〜6桁', pinWrong: 'パスワードが違います。', pinDefaultHint: '初期パスワードは1234です。設定で変更してください。', pinInvalid: 'パスワードは4〜6桁にしてください。', pinMismatch: 'パスワードが一致しません。', parentModeOn: '保護者モードになりました。', chooseChildTitle: '子どもとして入る', chooseChildHint: '使う人をタップしてください。', usingNow: '使用中',
+confirmTitle: '確認', undoConfirm: 'この記録を取り消して、ポイントとお金を戻しますか？', undone: '記録を取り消しました。', deleteTaskConfirm: 'タスク「{name}」を削除しますか？', deleteRewardConfirm: 'ごほうび「{name}」を削除しますか？', earned: '{name}が{n}ポイントをゲット！', sentForApproval: '保護者に承認をお願いしました。', alreadyToday: 'このタスクは今日すでに完了しています。', alreadyWeek: 'このタスクは今週すでに完了しています。', alreadyPending: 'このタスクはすでに承認待ちです。', notTodayMsg: 'このタスクは今日の予定ではありません。', genericError: '操作を完了できませんでした。', goalReached: '{name}がポイント目標に到達しました！', achFirstTask: '最初のミッション', achStreak7: '7日連続', achLevel5: 'レベル5', achPiggy50: 'R$50 貯金', saveError: '保存できませんでした。ブラウザの保存容量がいっぱいかもしれません。小さい写真を試してください。', migratedMsg: '以前のバージョンのデータをv70に引き継ぎました。', welcomeDone: '準備完了です！楽しんでね。🌟',
+onbTitle: '家族ミッションへようこそ', onbStep1: '家族', onbStep2: '子ども', onbStep3: 'ルール', onbStep4: '完了', onbKids: '現在のプロフィールです：', onbKidsHint: '子どもの追加・編集・削除は設定からできます。', onbPinHint: '空欄ならパスワードは1234のままです（変更をおすすめします）。', onbDone: '準備完了です！このアプリでできること：', onbF1: 'パスワードで守られた保護者モードと子どもモード', onbF2: '承認つきのタスク、貯金箱のお金、目標', onbF3: 'レベル、連続記録、メダル、レポート', onbF4: 'データを守り、別の端末へ移せるバックアップ',
+taskMakeBed: 'ベッドを整える', taskPutToysAway: 'おもちゃを片づける', taskBrushTeeth: '歯をみがく', taskLaundryBasket: '服を洗濯かごに入れる', taskSetTable: '食卓の準備を手伝う', taskRead15: '15分間本を読む', rewardChooseMovie: '今夜の映画を選ぶ', rewardIceCream: 'アイスクリーム', rewardSleepLater: '30分夜ふかしOK', rewardPark: '公園へお出かけ', rewardSpecialToy: '特別なおもちゃ',
+navCloud: '同期', title_nuvem: '同期', sub_nuvem: '複数の端末で同じデータを使えます。', cs_off: 'この端末のみ', cs_connecting: '接続中…', cs_login: 'ログイン', cs_nofamily: '家族を選ぶ', cs_syncing: '同期中…', cs_pending: '送信待ちの変更', cs_synced: '同期済み', cs_offline: 'オフライン', cs_error: '同期エラー', cs_recovery: '新しいパスワード',
+cConnectTitle: 'サーバーに接続', cConnectHint: 'Supabaseプロジェクトの情報を入力してください。端末ごとに1回だけです（招待リンクを開けば自動入力されます）。', cUrl: 'プロジェクトURL', cKey: '公開キー（Publishable key）', cKeyHint: 'sb_publishable_ で始まるキー（または従来の「anon」キー）を使います。シークレットキーは絶対に使わないでください。', cConnect: '接続', cGuideTitle: 'サーバーの作り方（1回だけ）',
+cGuide_g1: '<strong>supabase.com</strong>で無料アカウントを作り、<strong>New project</strong>をクリックします。近いリージョンを選び、データベースのパスワードを控えます。', cGuide_g2: 'プロジェクトのメニューで<strong>SQL Editor</strong>を開き、<strong>supabase.sql</strong>ファイルの中身をすべて貼り付けて<strong>Run</strong>をクリックします。', cGuide_g3: '<strong>Authentication → URL Configuration</strong>を開き、<strong>Site URL</strong>にアプリを公開しているアドレスを入力します。', cGuide_g4: '<strong>Settings → API Keys</strong>を開き、<strong>Publishable key</strong>をコピーします。<strong>Project URL</strong>は、プロジェクト上部の<strong>Connect</strong>ボタンの下にあります。', cGuide_g5: '上の2つを貼り付けて<strong>接続</strong>をタップします。そのあと、アカウントと家族を作ります。', cGuide_g6: '<strong>招待</strong>でリンクをコピーし、もう一人の保護者に送ります。リンクを開いてアカウントを作ると、家族に参加できます。', cGuideNote: 'Supabaseの無料プランでは、7日間まったく使わないとプロジェクトが一時停止します。ダッシュボードから再開できます。',
+cNewPassTitle: '新しいパスワードを作成', cNewPass: '新しいパスワード（6文字以上）', cLoginTitle: '保護者アカウント', cLoginHint: '保護者ごとにアカウントを持ちます。子どもは保護者の端末で、子どもモードを使います。', cEmail: 'メールアドレス', cPass: 'パスワード', cSignIn: 'ログイン', cSignUp: 'アカウント作成', cForgot: 'パスワードを忘れた', cSignUpHint: 'アカウント作成後に確認メールが届くことがあります。確認してから、ログインをタップしてください。', cChangeServer: 'サーバーを変更', cLoggedAs: '{email}でログイン中', cYourFamilies: 'あなたの家族', cMembers: '保護者{n}人', cUseFamily: 'この家族を使う', cUseFamilyHint: 'この端末のデータは、家族のデータに置き換わります。', cCreateTitle: '家族を作成', cCreateHint: 'この端末のデータ（子ども、タスク、履歴、写真）をサーバーにアップロードします。メインの端末で行ってください。', cCreate: 'このデータで家族を作成', cJoinTitle: 'コードで参加', cJoinHint: 'もう一人の保護者から受け取ったコードを使います。', cCode: '招待コード', cJoin: '家族に参加', cSignOut: 'ログアウト',
+cStatusHint_synced: '問題ありません。この端末には最新の家族データがあります。', cStatusHint_pending: 'この端末の変更が、サーバーへの送信を待っています。', cStatusHint_syncing: '変更を送受信しています…', cStatusHint_offline: 'インターネットに接続されていません。そのまま使えます。接続が戻ったら変更を送信します。', cStatusHint_error: '今は同期できませんでした。変更はこの端末に保存されています。', cLastSync: '最後の同期', cMembersLabel: '家族の保護者', cSyncNow: '今すぐ同期', cInviteTitle: 'もう一人の保護者を招待', cInviteHint: 'リンク（またはコード）をもう一人の保護者に送ります。自分のアカウントを作って、家族に参加します。', cCopy: 'コピー', cInviteLink: '招待リンク', cCopyLink: 'リンクをコピー', cInviteLinkLater: '招待リンクは、アプリがウェブアドレスで公開されると表示されます。それまではコードを使ってください。', cNewInvite: '新しいコードを発行', cNewInviteConfirm: '新しいコードを発行しますか？今のコードは使えなくなります。', cNewInviteDone: '新しいコードを発行しました。', cAdvanced: '詳細', cAdvancedHint: '「家族を抜ける」と、この端末のアクセスが解除されます。ほかに誰もいない場合、その家族のデータはサーバーから削除されます。「サーバーを切断」すると、この端末だけで使う状態に戻ります。', cLeave: '家族を抜ける', cDisconnect: 'サーバーを切断',
+cErrLib: '接続機能を読み込めませんでした。インターネットを確認してください。', cErrOffline: '今はインターネットに接続されていません。', cErrLogin: 'メールアドレスかパスワードが違います。', cErrConfirm: 'メールを確認してから（受信箱を見てください）、もう一度ログインしてください。', cErrExists: 'このメールアドレスはすでに登録されています。ログインをタップしてください。', cErrWeak: 'パスワードは6文字以上にしてください。', cErrRate: '試行回数が多すぎます。数分待ってください。', cErrCode: '招待コードが正しくありません。', cErrNotMember: 'あなたはもうこの家族のメンバーではありません。', cErrNotOwner: '家族を作った本人だけができる操作です。', cErrTooLarge: 'データが大きくなりすぎました（写真が重すぎませんか？）。', cErrKey: 'プロジェクトキーが正しくありません。Publishable keyを確認してください。', cErrSql: 'データベースの準備ができていません。SQL Editorでsupabase.sqlを実行してください。', cErrGeneric: '完了できませんでした。もう一度お試しください。', cErrUrl: 'アドレスが正しくありません。https:// で始まり、.supabase.co で終わります。', cErrSecret: 'それはシークレットキーです。Publishable keyを使ってください。', cErrKeyShort: 'キーが途中までのようです。',
+cConnected: 'サーバーに接続しました。', cFillLogin: 'メールアドレスとパスワードを入力してください。', cSignedIn: 'アカウントに接続しました。', cConfirmEmail: 'アカウントを作成しました！送信したメールで確認してから、ログインをタップしてください。', cTypeEmail: '先にメールアドレスを入力してください。', cResetSent: '新しいパスワードを作るためのリンクを送りました。', cPassChanged: 'パスワードを変更しました。', cCreated: 'サーバーに家族を作成しました！次は、もう一人の保護者を招待しましょう。', cTypeCode: '招待コードを入力してください。', cJoinConfirm: 'この端末のデータは、家族のデータに置き換わります。残したいものがあれば、先にバックアップを書き出してください。続けますか？', cJoined: '完了です！この端末は家族とつながりました。', cCopied: 'コピーしました。', cSignOutConfirm: 'この端末からログアウトしますか？データは残りますが、同期は止まります。', cLeaveConfirm: 'この家族を抜けますか？この端末には家族のデータが届かなくなります。', cDisconnectConfirm: 'サーバーを切断しますか？アプリはこの端末だけで動く状態に戻ります。', cSyncWarn: '注意：この端末は同期中のため、この操作は家族のすべての端末に反映されます。',
+hostBannerText: 'あなたにだけ開けるテスト用のコピーを使っています。開く・共有するときは、必ず正式なアドレスを使ってください。', hostBannerBtn: '正式なアドレスを開く', menu: 'メニュー', more: 'その他', installTitle: 'スマートフォンにインストール', installBtn: 'アプリをインストール', installHint: 'ホーム画面にアプリを追加すると、アプリのように全画面で開き、オフラインでも使えます。', installIos: 'iPhoneでは、Safariからインストールします：', installIos1: 'このアドレスを<strong>Safari</strong>で開きます。', installIos2: '<strong>共有</strong>ボタン（上向き矢印のついた四角）をタップします。', installIos3: '<strong>ホーム画面に追加</strong>を選んで、<strong>追加</strong>をタップします。', installAndroid1: 'このアドレスをスマートフォンの<strong>Chrome</strong>で開きます。', installAndroid2: '<strong>⋮</strong>メニューをタップして、<strong>アプリをインストール</strong>（または<strong>ホーム画面に追加</strong>）を選びます。', installUrl: 'アドレス：', installed: 'アプリをインストールしました！ホーム画面のアイコンから開いてください。', installedHint: 'このアプリはすでにこの端末にインストールされています。', updateAvailable: 'アプリの新しいバージョンがあります。', updateNow: '更新',
+/* v100: fechamento do mês */
+navClosing: '月次の締め', title_fechamento: '月次の締め', sub_fechamento: '好きな週や月にさかのぼって、記録を直し、支払額を確認できます。',
+mcWeek: '週', mcMonth: '月', mcToday: '今日', mcPrev: '前へ', mcNext: '次へ',
+mcPayTitle: '支払日', mcPayLabel: '毎月の支払日', mcPayHint: '締めた月は、翌月のこの日に支払います。貯金箱の手動の入出金は計算に含まれません。',
+mcSaveDay: '日を保存', mcDaySaved: '支払日を保存しました。', mcDayInvalid: '1〜31の日を選んでください。', mcNextPay: '次回の支払い',
+mcEarned: '獲得', mcDeduct: '減額', mcNet: '期間の残高', mcTasksDone: '完了したタスク', mcPointsNet: 'ポイント',
+mcPayFor: '{month}の支払い', mcPaid: '支払済み', mcToPay: '支払額', mcRegisterPay: '支払いを記録', mcPaidFull: '支払い完了 ✅',
+mcDueOn: '{date}が期限', mcDueToday: '本日が期限', mcOverdue: '{date}から期限超過',
+mcPayments: '記録された支払い', mcNoPayments: '今月の支払い記録はありません。', mcRemovePay: '削除', mcRemovePayConfirm: 'この支払いを削除しますか？',
+mcPayAmount: '支払った金額(R$)', mcPayDate: '支払日', mcPayNote: 'メモ（任意）', mcPaySaved: '支払いを記録しました。', mcPayInvalid: '0より大きい金額を入力してください。',
+mcEntries: '期間内の記録', mcNoEntries: 'この期間の記録はありません。', mcAdd: '+ 記録を追加', mcEdit: '編集', mcDelete: '削除',
+mcNewEntry: '新しい記録', mcEditEntry: '記録を編集', mcKind: '種類', mcKTask: 'タスク完了', mcKGain: 'ボーナス (+)', mcKLoss: '減額 (−)',
+mcTask: 'タスク', mcDate: '日付', mcNote: 'メモ', mcDesc: '内容', mcPts: 'ポイント', mcCash: 'お金(R$)', mcChild: '子ども', mcManual: '手動調整', mcSave: '保存',
+mcDeleteConfirm: 'この記録を削除しますか？ポイントとお金が戻ります。', mcInvalid: '子どもと日付を選び、ポイントかお金を入力してください。',
+mcAdded: '記録を追加しました。', mcSaved: '記録を更新しました。', mcDeleted: '記録を削除しました。',
+mcRecalc: '編集や削除をすると、子どものポイントと貯金箱が再計算されます。', mcDupConfirm: '{name}はその日にこのタスクをすでに記録しています。それでも追加しますか？',
+mcFixedHere: 'この種類の記録は日付のみ変更できます。ポイントを変えるには、削除して元の画面から記録し直してください。', mcOriginOnly: '元の画面から操作',
+mcMonthTotal: '月の合計', mcPaidOn: '{date}に支払い：{amount}', mcLeft: '未払い'
+};
+
+/* ---------- japonês: menu, títulos das telas e painel ---------- */
+Object.assign(I18N.ja, {
+navEnglish: '英語', title_ingles: '英語', sub_ingles: '勉強時間、目標、月ごとのクイズ。', tabChart: 'ひょう', navChart: 'タスク表', title_quadro: 'タスク表', sub_quadro: '子どもごとの1週間：ここでチェック、編集、印刷ができます。',
+navHomework: '宿題', title_licao: '宿題', sub_licao: '子どもごとに、何ページをどの教科でやったかを記録します。', navGames: 'ゲームと思考', title_jogos: 'ゲームと思考', sub_jogos: '頭のチャレンジ：アプリで遊ぶ、印刷する、ボードゲームのアイデア。',
+navAlbum: 'シールアルバム', title_album: 'シールアルバム', sub_album: '50ポイントためるごとに、新しいシールがもらえます。', navReading: '読書', title_leitura: '読書', sub_leitura: '読んだ本とお話を、子どもごとの本棚に記録します。',
+navRoutine: '絵のルーティン', title_rotina: '絵のルーティン', sub_rotina: '朝と夜を大きな絵で見せるので、小さな子も自分で進められます。',
+fgTitle: '家族の目標', fgCreate: '目標を作る', fgEmptyHint: 'みんなのポイントを合わせて、家族みんなのごほうびを目指します。', fgReached: '目標達成！ごほうびの日を決めましょう。', fgLeft: 'あと{n}ポイント', fgFinish: 'やりとげた', fgHint: '目標を始めてから全員が獲得したポイントを合計します。ごほうびで使ったポイントは目標から引かれません。', fgIntro: 'アイデアを選ぶか、自分で書いてください。目標はみんなのポイントの合計なので、助け合えます。', fgTarget: '達成に必要なポイント', fgTargetHint: '全員がすべてこなすと、家族で1週間に約{n}ポイントたまります。', fgRestart: '今日から数え直す', fgRemoveConfirm: '家族の目標を削除しますか？', fgFinishConfirm: '「{name}」はもうやりましたか？目標は履歴に移り、次の目標を作れます。', fgFinished: 'おめでとう、ご家族のみなさん！次の目標を決めましょう。',
+fgPizza: 'ピザの夜', fgPicnic: '家族でピクニック', fgMovie: 'おうちでポップコーンと映画の夜', fgPark: '公園へお出かけ', fgPool: 'プールの日', fgCinema: 'みんなで映画館へ', fgTrip: '週末旅行',
+moodTitle: 'みんなの今日はどうだった？', moodHint: '今日の気持ちに近い顔をタップしてください。横に過去7日間が出ます。', moodHintChild: '今日はどんな気持ちだった？', moodSaved: '{name}の気持ちを記録しました。', mood_5: 'とても楽しい', mood_4: '楽しい', mood_3: 'ふつう', mood_2: '悲しい', mood_1: 'おこっている', rtMorning: '朝', rtNight: '夜',
+navFuture: '未来に向けて', title_futuro: '未来に向けて', sub_futuro: '受験のある学校や、海外での暮らしに向けて、早いうちから準備します。', navFamily: '私たち家族', title_familia: '私たち家族', sub_familia: '日曜の家族会議、今週のチャレンジ、家族の日記。',
+dcTitle: '1日のおわり', dcBanner: '3分で、今日のことをまとめて記録できます。', dcBannerEvening: 'みんなの1日を記録する時間です。', frShort: 'ボード',
+apTitle: '見た目', apHint: '配色でアプリ全体（背景、カード、ボタン、強調）が変わります。ライト/ダーク、フォント、数字のスタイルも選べます。', apMode: 'モード', apLight: 'ライト', apDark: 'ダーク', apAuto: '自動', apToggle: 'ライトとダークを切り替え', apSize: '文字サイズ', apCustom: '自分の色を作る', apFont: 'フォント', apFont_inter: '標準', apFont_nunito: '丸文字', apFont_andika: '学習用（読みやすい）', apFont_baloo: 'たのしい', apFont_lexend: 'モダン', apFont_comic: 'コミック', apFont_serif: 'クラシック',
+apNums: '数字のスタイル', apNums_same: '文字と同じ', apNums_round: '丸い', apNums_digital: 'デジタル', apNums_hand: '手書き', apNums_mono: 'タイプライター', apNumSize: '大きな数字のサイズ', apNumSize_100: '標準', apNumSize_120: '大', apNumSize_140: '特大', apPreview: '見た目のプレビュー', apChip: '強調', apReset: '標準に戻す',
+navArt: 'アート', title_arte: 'アート：お絵かきと折り紙', sub_arte: '今日のお絵かきチャレンジ、印刷用シート、ステップ式の折り紙、ギャラリー。',
+apBg: '背景色', apBgAuto: '配色にあわせる', apBgCustom: '好きな色を選ぶ', apBgHint: 'できあいの色を選ぶか、🎨をタップして好きな色を選びます。暗い背景にすると、アプリは自動でダークモードになります。', apPattern: '背景の模様', apPat_none: 'なし', apPat_dots: 'ドット', apPat_grid: '方眼', apPat_stripes: 'ストライプ', apPat_stars: '星', apPat_hearts: 'ハート',
+ngDay: '毎日', ngLearn: '学び', ngFun: 'あそび', ngFamily: '家族', ngMoney: 'お金', ngSettings: '設定', ngMore: 'その他',
+navPet: 'ペット', title_bichinho: 'バーチャルペット', sub_bichinho: 'お世話をして、ごはん、おふろ、あそび、だっこ。タスクをがんばると、ペットにキラキラが届きます。', ngMarkX: '✖をつける', ngPaint: '色をぬる',
+navDoll: 'わたしのキャラクター', title_boneco: 'わたしのキャラクター', sub_boneco: 'キャラクターを作ろう：服、衣装、髪、ぼうし、はねなど。',
+typeEnglish: '英語', enAct_homework: '宿題', planBannerBtn: '見て追加', typeHomework: '宿題', hwSub_english: '英語', hwSub_reading: '読書', typeReading: '読書', evKind_family: '家族', fuP_read: '読書', emo_fun: 'たのしい', tp_social_family: '家族', tp_english_family: '家族', dyFamily: '家族', dcStart: '1日をしめる', dcFinish: '1日をしめる', grTitle: 'わたしのキャラクター', pinChangeNow: 'パスワードを変更', modeFamily: '家族', ptStat_fun: 'あそび', gCat_board: 'ボード', wsT_family: '家族', dlTitle: 'わたしのキャラクター', arv_pp_family: '家族',
+planBanner: '子どもの年齢に合わせたタスクプランを用意しました。', pinDefaultWarn: '保護者パスワードがまだ初期設定（1234）のままです。子どもが推測するかもしれません。設定で変更してください。', ntToday: '今日のお知らせ', ntAll: 'すべて見る（{n}）', ntTipsCount: '🔔にアシスタントのヒントが{n}件'
+});
+
+/* ---------- japonês: quadro, cofrinho com potes, dia de pagamento, regras ---------- */
+Object.assign(I18N.ja, {
+frTitle: '冷蔵庫ボード', cqTitle: 'ペナルティ — {name}', hpBtn: 'きょうだいを助けた',
+asRead: '{name}は2週間、読書の記録がありません。', asTest: '{name}のクイズが1か月以上ありません。', asReward: '{name}は「{reward}」に必要なポイントがもうたまっています。', asLowMany: '「{task}」は{names}がほとんどできていません。時間やポイント、年齢に合っているかを見直してみましょう。', asLook: '見る', ntTitle: 'お知らせ',
+fwAll: 'みんな', fwAllSub: '家族の1週間', prTaskCol: 'タスク', prHwRow: '宿題（ページ）', qHwHint: 'タップしてページを記録', hwSave: '宿題を保存', prDayPoints: '1日のポイント', prChartKicker: 'わたしのタスク', prTasks: '完了したタスク', prEarned: '獲得ポイント', prOfPlanned: '予定に対して', qPotential: '今週ためられるポイント', libButton: '年齢別アイデア', valTitleShort: '金額',
+qPrintThis: '表を印刷', qPrintAll: 'すべて印刷', fwOptShort: 'みんなの1週間', qMarkPast: 'この日に完了として記録', qHintParent: '今日の丸をタップしてチェックします。過去の日は、紙にチェックした分を○をタップして記録します。✔をタップすると取り消し、名前をタップするとタスクを編集、数字でポイントを直接変更できます（そのタスクを持つ全員に反映されます）。',
+prChartRewards: 'もらえるもの', rw_minigame30: '週末にミニゲームで遊ぶ（30分）', rw_minigame60: '週末にミニゲームで遊ぶ（1時間）', cqLose: 'ポイントを引く', tmButton: 'チームミッション', prChartBtn: '表を印刷',
+hpRulesTitle: 'きょうだいを助ける', hpRulePoints: '助けたときのポイント', hpRulesHint: 'ホーム画面の各子どものカードにある🤝ボタンを使います。', rwIdeasBtn: 'ごほうびのアイデア',
+potFrom: '取り出すポット', pot_spend: 'つかう', pot_save: 'ためる', pot_give: 'わける', potsTitle: '3つのポット', potsHint: '入ってきたお金は、{spend}%をつかう、{save}%をためる、{give}%をわけるに分けます。', potMove: 'ポット間で移動', potsSettings: '分け方', potsSettingsHint: '残りは「つかう」に入ります。すでに貯金箱にあるお金は「ためる」に入ります。', potsOff: 'ポットをやめる',
+pdTitle: 'お給料日', pdCardHint: 'お給料日：{day}。「ためる」ポットに{pct}%の利子がつきます。', pdOpen: 'お給料日を開く', pdRules: 'お給料日のルール', pdEnabled: 'お給料日を使う', pdDay: '曜日', pdPct: '「ためる」ポットの利子', pdCap: '1週間の利子の上限(R$)', pdCapHint: '金額が大きくなりすぎないための上限です。0なら上限なしです。',
+evNew: '新しい予定', evCalHint: '誕生日、テスト、面談、予約、おでかけがここに表示され、前日にはホーム画面にも出ます。',
+cqQuickTitle: 'いけないことをした？すぐ記録', cqQuickHint: '子どもをタップして理由を選べば完了です。ホーム画面とタスク表の⚠️からも使えます。',
+rulesTitle: '家族のルール', rulesHint: '何をするとポイントが減るか、いくつ減るかを決めます。数値を変えたり、削除したり、自分のルールを作れます。',
+r_disobey: '言うことを聞かない（頼まれたことをしない）', rulesLose: '{n}ポイント減', rulesSmall: '小さい子：{n}', r_fight: 'きょうだいとけんか・たたく', r_lie: 'うそをつく', r_rude: '口答え・大声', r_tantrum: 'かんしゃくを起こす', r_mess: '言われたのに散らかしたまま', r_break: 'わざとものをこわす', r_screen: '許可なく画面を見る', r_bedtime: '時間どおりに寝ない', r_school: '行動のことで学校から連絡',
+rulesNew: '新しいルール', rulesNewPh: '例：タブレットを時間どおりに片づけない', rulesAdd: 'ルールを追加', rulesSmallLabel: '4歳までの子の減点', rulesSmallSame: '年上の子と同じ', rulesRepairLabel: '償いをしたら戻すポイント', rulesRepairNo: 'なし', rulesPrint: 'ルールを印刷', emoChoose: 'アイコンを選ぶ',
+theme_grape: 'ぶどう', theme_candy: 'わたあめ', theme_sky: 'そら', theme_mint: 'ミント', theme_lemon: 'レモン', theme_coffee: 'チョコレート', theme_ruby: 'いちご',
+dataSize: '保存データ：{mb}MB · {n}件。18か月より前の記録は月ごとのまとめになり、アプリが軽く保たれます。'
+});
 
 'use strict';
 /* =====================================================================
@@ -20422,7 +20531,7 @@ function normalize(raw, defaultKeys) {
   d.familyName = text(raw.familyName, 60) || d.familyName;
   d.defaultGoal = Math.max(1, int(raw.defaultGoal, 200));
   d.defaultPointValue = Math.max(0, round2(num(raw.defaultPointValue, 0.10)));
-  d.language = ['pt', 'en', 'es', 'it', 'zh', 'zht', 'de'].includes(raw.language) ? raw.language : 'pt';
+  d.language = ['pt', 'en', 'es', 'it', 'zh', 'zht', 'de', 'ja'].includes(raw.language) ? raw.language : 'pt';
   d.pinHash = typeof raw.pinHash === 'string' && raw.pinHash.startsWith('h1:') ? raw.pinHash
     : hashPin(String(raw.pin ?? '').trim() || DEFAULT_PIN);
   d.onboardingComplete = raw.onboardingComplete !== undefined ? !!raw.onboardingComplete : true;
@@ -21174,12 +21283,12 @@ const UNLOCK_MS = 5 * 60 * 1000;
 /* ---------- traduções ---------- */
 function t(key, vars) {
   const dict = I18N[S ? S.language : 'pt'] || I18N.pt;
-  let s = dict[key] ?? I18N.pt[key] ?? key;
+  let s = dict[key] ?? (dict === I18N.ja ? I18N.en[key] : undefined) ?? I18N.pt[key] ?? key;
   if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] ?? m));
   return s;
 }
 const defaultKeys = { has: k => k in I18N.pt, ptName: k => I18N.pt[k] };
-const LANGS = [['pt', '🇧🇷 Português', 'pt-BR'], ['en', '🇺🇸 English', 'en-US'], ['es', '🇪🇸 Español', 'es-ES'], ['it', '🇮🇹 Italiano', 'it-IT'], ['zh', '🇨🇳 中文（简体）', 'zh-CN'], ['zht', '🇹🇼 中文（繁體）', 'zh-TW'], ['de', '🇩🇪 Deutsch', 'de-DE']];
+const LANGS = [['pt', '🇧🇷 Português', 'pt-BR'], ['en', '🇺🇸 English', 'en-US'], ['es', '🇪🇸 Español', 'es-ES'], ['it', '🇮🇹 Italiano', 'it-IT'], ['zh', '🇨🇳 中文（简体）', 'zh-CN'], ['zht', '🇹🇼 中文（繁體）', 'zh-TW'], ['de', '🇩🇪 Deutsch', 'de-DE'], ['ja', '🇯🇵 日本語', 'ja-JP']];
 function locale() { const l = LANGS.find(x => x[0] === S.language); return l ? l[2] : 'pt-BR'; }
 function langOptions(sel) { return LANGS.map(([v, l]) => `<option value="${v}" ${sel === v ? 'selected' : ''}>${l}</option>`).join(''); }
 function money(v) { return new Intl.NumberFormat(locale(), { style: 'currency', currency: 'BRL' }).format(Number(v) || 0); }
@@ -23844,8 +23953,10 @@ SECTIONS.splice(SECTIONS.findIndex(s => s.id === 'financeiro') + 1, 0, {
         ${row(t('mcEarned'), `<span class="mc-pos">+${money(m.earned)}</span>`)}${row(t('mcDeduct'), `<span class="mc-neg">−${money(m.deduct)}</span>`)}${row(t('mcNet'), `<strong>${money(m.net)}</strong>`)}
         ${row(t('mcPointsNet'), signed(pts))}${row(t('mcTasksDone'), tasks)}
         <hr style="border:0;border-top:1px solid var(--line);margin:10px 0">
-        ${row(t('mcPayFor', { month: '<b>' + esc(mcMonthLabel(a)) + '</b>' }), '')}${row(t('mcPaid'), money(paid))}
-        <div class="mc-due">${t('mcToPay')}: ${money(owed)}</div>${badge}
+        ${row(t('mcPayFor', { month: '<b>' + esc(mcMonthLabel(a)) + '</b>' }), '')}${row(t('mcMonthTotal'), `<strong>${money(month.net)}</strong>`)}
+        ${S.payments.filter(p => p.childId === c.id && p.month === anchorMonth).map(p => `<div class="mc-row mc-paidline"><span>✅ ${t('mcPaidOn', { date: esc(mcFmt(p.date)), amount: '' })}</span><b class="mc-pos">${money(p.amount)}</b></div>`).join('')}
+        ${row(t('mcPaid'), money(paid))}
+        <div class="mc-due">${t('mcLeft')}: ${money(owed)}</div>${badge}
         ${owed > 0 ? `<div style="margin-top:10px"><button type="button" class="btn btn-primary" data-act="mc-pay" data-child="${esc(c.id)}" data-month="${anchorMonth}" data-owed="${owed.toFixed(2)}">${t('mcRegisterPay')}</button></div>` : ''}</div>`;
     }).join('');
     const pays = S.payments.filter(p => p.month === anchorMonth);
