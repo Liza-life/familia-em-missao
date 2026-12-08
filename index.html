@@ -190,6 +190,16 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.3p
 .cal-legend-item .dot{width:10px;height:10px}
 .cal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 14px}
 .cal-head h2{text-align:center}
+.mc-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.mc-nav{display:flex;gap:8px;align-items:center;justify-content:center;flex:1;min-width:200px}.mc-nav h2{flex:1;text-align:center;margin:0}
+.mc-toggle .btn.on{outline:2px solid var(--primary)}
+.mc-row{display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-size:.92rem}
+.mc-due{font-size:1.35rem;font-weight:900;margin:10px 0 6px}
+.mc-badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.78rem;font-weight:800;background:var(--accent-soft);color:var(--text)}
+.mc-badge.ok{background:rgba(24,166,106,.16);color:var(--success)}.mc-badge.late{background:rgba(220,38,38,.14);color:var(--danger)}.mc-badge.soon{background:rgba(245,158,11,.18);color:var(--text)}
+.mc-pos{color:var(--success);font-weight:800}.mc-neg{color:var(--danger);font-weight:800}
+#mcmTaskWrap[hidden]{display:none!important}
+.mc-item .right{flex-wrap:wrap;justify-content:flex-end;gap:6px}
 .calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 .wd{text-align:center;font-weight:800;color:#4b4668;font-size:13px;padding:8px 4px;border-radius:12px;background:linear-gradient(135deg,#f5f3ff,#fff);border:1px solid rgba(108,99,255,.10);text-transform:capitalize}
 .day{min-height:104px;border-radius:14px;padding:10px;background:#fff;border:1px solid var(--line);cursor:pointer;position:relative;overflow:hidden;box-shadow:0 7px 18px rgba(43,39,78,.07);transition:transform .18s ease,box-shadow .18s ease}
@@ -20133,13 +20143,144 @@ const V99_TEXT = {
 };
 Object.keys(V99_TEXT).forEach(l => { if (I18N[l]) Object.assign(I18N[l], V99_TEXT[l]); });
 
+/* ---------- v100: fechamento do mês, edição de lançamentos e dia de pagamento ---------- */
+const V100_TEXT = {
+pt: {
+navClosing: 'Fechamento do mês', title_fechamento: 'Fechamento do mês', sub_fechamento: 'Volte a qualquer semana ou mês, corrija lançamentos e veja quanto pagar.',
+mcWeek: 'Semana', mcMonth: 'Mês', mcToday: 'Hoje', mcPrev: 'Anterior', mcNext: 'Próximo',
+mcPayTitle: 'Dia de pagamento', mcPayLabel: 'Pagar todo mês no dia', mcPayHint: 'O mês fechado é pago neste dia do mês seguinte. Movimentos manuais do cofrinho não entram na conta.',
+mcSaveDay: 'Salvar dia', mcDaySaved: 'Dia de pagamento salvo.', mcDayInvalid: 'Escolha um dia de 1 a 31.', mcNextPay: 'Próximo pagamento',
+mcEarned: 'Ganhos', mcDeduct: 'Descontos', mcNet: 'Saldo do período', mcTasksDone: 'tarefas concluídas', mcPointsNet: 'Pontos',
+mcPayFor: 'Pagamento de {month}', mcPaid: 'Já pago', mcToPay: 'A pagar', mcRegisterPay: 'Registrar pagamento', mcPaidFull: 'Quitado ✅',
+mcDueOn: 'Vence em {date}', mcDueToday: 'Vence hoje', mcOverdue: 'Atrasado desde {date}',
+mcPayments: 'Pagamentos registrados', mcNoPayments: 'Nenhum pagamento registrado neste mês.', mcRemovePay: 'Remover', mcRemovePayConfirm: 'Remover este pagamento?',
+mcPayAmount: 'Valor pago (R$)', mcPayDate: 'Data do pagamento', mcPayNote: 'Observação (opcional)', mcPaySaved: 'Pagamento registrado.', mcPayInvalid: 'Informe um valor maior que zero.',
+mcEntries: 'Lançamentos do período', mcNoEntries: 'Nenhum lançamento neste período.', mcAdd: '+ Adicionar lançamento', mcEdit: 'Editar', mcDelete: 'Excluir',
+mcNewEntry: 'Novo lançamento', mcEditEntry: 'Editar lançamento', mcKind: 'Tipo', mcKTask: 'Tarefa concluída', mcKGain: 'Bônus (+)', mcKLoss: 'Desconto (−)',
+mcTask: 'Tarefa', mcDate: 'Data', mcNote: 'Observação', mcDesc: 'Descrição', mcPts: 'Pontos', mcCash: 'Dinheiro (R$)', mcChild: 'Criança', mcManual: 'Ajuste manual', mcSave: 'Salvar',
+mcDeleteConfirm: 'Excluir este lançamento? Os pontos e o dinheiro serão devolvidos.', mcInvalid: 'Escolha a criança e a data e informe pontos ou dinheiro.',
+mcAdded: 'Lançamento adicionado.', mcSaved: 'Lançamento atualizado.', mcDeleted: 'Lançamento excluído.',
+mcRecalc: 'Ao editar ou excluir, os pontos e o cofrinho da criança são recalculados.', mcDupConfirm: '{name} já tem esta tarefa nesse dia. Adicionar mesmo assim?',
+mcFixedHere: 'Este tipo de lançamento só pode mudar de data. Para alterar pontos, exclua e lance de novo na tela de origem.', mcOriginOnly: 'só pela tela de origem'
+},
+en: {
+navClosing: 'Month closing', title_fechamento: 'Month closing', sub_fechamento: 'Go back to any week or month, fix entries and see how much to pay.',
+mcWeek: 'Week', mcMonth: 'Month', mcToday: 'Today', mcPrev: 'Previous', mcNext: 'Next',
+mcPayTitle: 'Payment day', mcPayLabel: 'Pay every month on day', mcPayHint: 'The closed month is paid on this day of the following month. Manual piggy bank moves are not counted.',
+mcSaveDay: 'Save day', mcDaySaved: 'Payment day saved.', mcDayInvalid: 'Choose a day from 1 to 31.', mcNextPay: 'Next payment',
+mcEarned: 'Earned', mcDeduct: 'Deductions', mcNet: 'Period balance', mcTasksDone: 'tasks completed', mcPointsNet: 'Points',
+mcPayFor: 'Payment for {month}', mcPaid: 'Already paid', mcToPay: 'To pay', mcRegisterPay: 'Record payment', mcPaidFull: 'Settled ✅',
+mcDueOn: 'Due on {date}', mcDueToday: 'Due today', mcOverdue: 'Overdue since {date}',
+mcPayments: 'Recorded payments', mcNoPayments: 'No payments recorded this month.', mcRemovePay: 'Remove', mcRemovePayConfirm: 'Remove this payment?',
+mcPayAmount: 'Amount paid (R$)', mcPayDate: 'Payment date', mcPayNote: 'Note (optional)', mcPaySaved: 'Payment recorded.', mcPayInvalid: 'Enter an amount greater than zero.',
+mcEntries: 'Entries in this period', mcNoEntries: 'No entries in this period.', mcAdd: '+ Add entry', mcEdit: 'Edit', mcDelete: 'Delete',
+mcNewEntry: 'New entry', mcEditEntry: 'Edit entry', mcKind: 'Type', mcKTask: 'Task completed', mcKGain: 'Bonus (+)', mcKLoss: 'Deduction (−)',
+mcTask: 'Task', mcDate: 'Date', mcNote: 'Note', mcDesc: 'Description', mcPts: 'Points', mcCash: 'Money (R$)', mcChild: 'Child', mcManual: 'Manual adjustment', mcSave: 'Save',
+mcDeleteConfirm: 'Delete this entry? The points and money will be returned.', mcInvalid: 'Choose the child and date and enter points or money.',
+mcAdded: 'Entry added.', mcSaved: 'Entry updated.', mcDeleted: 'Entry deleted.',
+mcRecalc: 'When you edit or delete, the child\'s points and piggy bank are recalculated.', mcDupConfirm: '{name} already has this task on that day. Add anyway?',
+mcFixedHere: 'This type of entry can only change date. To change points, delete it and log it again from its own screen.', mcOriginOnly: 'from its own screen only'
+},
+es: {
+navClosing: 'Cierre del mes', title_fechamento: 'Cierre del mes', sub_fechamento: 'Vuelve a cualquier semana o mes, corrige registros y mira cuánto pagar.',
+mcWeek: 'Semana', mcMonth: 'Mes', mcToday: 'Hoy', mcPrev: 'Anterior', mcNext: 'Siguiente',
+mcPayTitle: 'Día de pago', mcPayLabel: 'Pagar cada mes el día', mcPayHint: 'El mes cerrado se paga este día del mes siguiente. Los movimientos manuales de la hucha no se cuentan.',
+mcSaveDay: 'Guardar día', mcDaySaved: 'Día de pago guardado.', mcDayInvalid: 'Elige un día del 1 al 31.', mcNextPay: 'Próximo pago',
+mcEarned: 'Ganancias', mcDeduct: 'Descuentos', mcNet: 'Saldo del período', mcTasksDone: 'tareas completadas', mcPointsNet: 'Puntos',
+mcPayFor: 'Pago de {month}', mcPaid: 'Ya pagado', mcToPay: 'A pagar', mcRegisterPay: 'Registrar pago', mcPaidFull: 'Saldado ✅',
+mcDueOn: 'Vence el {date}', mcDueToday: 'Vence hoy', mcOverdue: 'Atrasado desde {date}',
+mcPayments: 'Pagos registrados', mcNoPayments: 'Ningún pago registrado este mes.', mcRemovePay: 'Quitar', mcRemovePayConfirm: '¿Quitar este pago?',
+mcPayAmount: 'Valor pagado (R$)', mcPayDate: 'Fecha del pago', mcPayNote: 'Nota (opcional)', mcPaySaved: 'Pago registrado.', mcPayInvalid: 'Indica un valor mayor que cero.',
+mcEntries: 'Registros del período', mcNoEntries: 'Ningún registro en este período.', mcAdd: '+ Añadir registro', mcEdit: 'Editar', mcDelete: 'Eliminar',
+mcNewEntry: 'Nuevo registro', mcEditEntry: 'Editar registro', mcKind: 'Tipo', mcKTask: 'Tarea completada', mcKGain: 'Bono (+)', mcKLoss: 'Descuento (−)',
+mcTask: 'Tarea', mcDate: 'Fecha', mcNote: 'Nota', mcDesc: 'Descripción', mcPts: 'Puntos', mcCash: 'Dinero (R$)', mcChild: 'Niño/a', mcManual: 'Ajuste manual', mcSave: 'Guardar',
+mcDeleteConfirm: '¿Eliminar este registro? Se devolverán los puntos y el dinero.', mcInvalid: 'Elige el niño/a y la fecha e indica puntos o dinero.',
+mcAdded: 'Registro añadido.', mcSaved: 'Registro actualizado.', mcDeleted: 'Registro eliminado.',
+mcRecalc: 'Al editar o eliminar, se recalculan los puntos y la hucha del niño/a.', mcDupConfirm: '{name} ya tiene esta tarea ese día. ¿Añadir de todos modos?',
+mcFixedHere: 'Este tipo de registro solo puede cambiar de fecha. Para cambiar los puntos, elimínalo y regístralo de nuevo en su pantalla.', mcOriginOnly: 'solo desde su pantalla'
+},
+it: {
+navClosing: 'Chiusura del mese', title_fechamento: 'Chiusura del mese', sub_fechamento: 'Torna a qualsiasi settimana o mese, correggi le voci e vedi quanto pagare.',
+mcWeek: 'Settimana', mcMonth: 'Mese', mcToday: 'Oggi', mcPrev: 'Precedente', mcNext: 'Successivo',
+mcPayTitle: 'Giorno di pagamento', mcPayLabel: 'Paga ogni mese il giorno', mcPayHint: 'Il mese chiuso viene pagato in questo giorno del mese successivo. I movimenti manuali del salvadanaio non vengono contati.',
+mcSaveDay: 'Salva giorno', mcDaySaved: 'Giorno di pagamento salvato.', mcDayInvalid: 'Scegli un giorno da 1 a 31.', mcNextPay: 'Prossimo pagamento',
+mcEarned: 'Guadagni', mcDeduct: 'Detrazioni', mcNet: 'Saldo del periodo', mcTasksDone: 'compiti completati', mcPointsNet: 'Punti',
+mcPayFor: 'Pagamento di {month}', mcPaid: 'Già pagato', mcToPay: 'Da pagare', mcRegisterPay: 'Registra pagamento', mcPaidFull: 'Saldato ✅',
+mcDueOn: 'Scade il {date}', mcDueToday: 'Scade oggi', mcOverdue: 'In ritardo dal {date}',
+mcPayments: 'Pagamenti registrati', mcNoPayments: 'Nessun pagamento registrato questo mese.', mcRemovePay: 'Rimuovi', mcRemovePayConfirm: 'Rimuovere questo pagamento?',
+mcPayAmount: 'Importo pagato (R$)', mcPayDate: 'Data del pagamento', mcPayNote: 'Nota (facoltativa)', mcPaySaved: 'Pagamento registrato.', mcPayInvalid: 'Inserisci un importo maggiore di zero.',
+mcEntries: 'Voci del periodo', mcNoEntries: 'Nessuna voce in questo periodo.', mcAdd: '+ Aggiungi voce', mcEdit: 'Modifica', mcDelete: 'Elimina',
+mcNewEntry: 'Nuova voce', mcEditEntry: 'Modifica voce', mcKind: 'Tipo', mcKTask: 'Compito completato', mcKGain: 'Bonus (+)', mcKLoss: 'Detrazione (−)',
+mcTask: 'Compito', mcDate: 'Data', mcNote: 'Nota', mcDesc: 'Descrizione', mcPts: 'Punti', mcCash: 'Denaro (R$)', mcChild: 'Bambino/a', mcManual: 'Correzione manuale', mcSave: 'Salva',
+mcDeleteConfirm: 'Eliminare questa voce? I punti e il denaro verranno restituiti.', mcInvalid: 'Scegli il bambino/a e la data e inserisci punti o denaro.',
+mcAdded: 'Voce aggiunta.', mcSaved: 'Voce aggiornata.', mcDeleted: 'Voce eliminata.',
+mcRecalc: 'Quando modifichi o elimini, i punti e il salvadanaio del bambino/a vengono ricalcolati.', mcDupConfirm: '{name} ha già questo compito in quel giorno. Aggiungere comunque?',
+mcFixedHere: 'Questo tipo di voce può cambiare solo data. Per cambiare i punti, eliminala e registrala di nuovo dalla sua schermata.', mcOriginOnly: 'solo dalla sua schermata'
+},
+de: {
+navClosing: 'Monatsabschluss', title_fechamento: 'Monatsabschluss', sub_fechamento: 'Geh zu jeder Woche oder jedem Monat zurück, korrigiere Einträge und sieh, wie viel zu zahlen ist.',
+mcWeek: 'Woche', mcMonth: 'Monat', mcToday: 'Heute', mcPrev: 'Zurück', mcNext: 'Weiter',
+mcPayTitle: 'Zahltag', mcPayLabel: 'Jeden Monat zahlen am', mcPayHint: 'Der abgeschlossene Monat wird an diesem Tag des Folgemonats bezahlt. Manuelle Sparschwein-Buchungen zählen nicht.',
+mcSaveDay: 'Tag speichern', mcDaySaved: 'Zahltag gespeichert.', mcDayInvalid: 'Wähle einen Tag von 1 bis 31.', mcNextPay: 'Nächste Zahlung',
+mcEarned: 'Verdient', mcDeduct: 'Abzüge', mcNet: 'Saldo des Zeitraums', mcTasksDone: 'erledigte Aufgaben', mcPointsNet: 'Punkte',
+mcPayFor: 'Zahlung für {month}', mcPaid: 'Bereits gezahlt', mcToPay: 'Zu zahlen', mcRegisterPay: 'Zahlung erfassen', mcPaidFull: 'Beglichen ✅',
+mcDueOn: 'Fällig am {date}', mcDueToday: 'Heute fällig', mcOverdue: 'Überfällig seit {date}',
+mcPayments: 'Erfasste Zahlungen', mcNoPayments: 'Keine Zahlungen in diesem Monat erfasst.', mcRemovePay: 'Entfernen', mcRemovePayConfirm: 'Diese Zahlung entfernen?',
+mcPayAmount: 'Gezahlter Betrag (R$)', mcPayDate: 'Zahlungsdatum', mcPayNote: 'Notiz (optional)', mcPaySaved: 'Zahlung erfasst.', mcPayInvalid: 'Gib einen Betrag größer als null ein.',
+mcEntries: 'Einträge im Zeitraum', mcNoEntries: 'Keine Einträge in diesem Zeitraum.', mcAdd: '+ Eintrag hinzufügen', mcEdit: 'Bearbeiten', mcDelete: 'Löschen',
+mcNewEntry: 'Neuer Eintrag', mcEditEntry: 'Eintrag bearbeiten', mcKind: 'Art', mcKTask: 'Aufgabe erledigt', mcKGain: 'Bonus (+)', mcKLoss: 'Abzug (−)',
+mcTask: 'Aufgabe', mcDate: 'Datum', mcNote: 'Notiz', mcDesc: 'Beschreibung', mcPts: 'Punkte', mcCash: 'Geld (R$)', mcChild: 'Kind', mcManual: 'Manuelle Anpassung', mcSave: 'Speichern',
+mcDeleteConfirm: 'Diesen Eintrag löschen? Punkte und Geld werden zurückgegeben.', mcInvalid: 'Kind und Datum wählen und Punkte oder Geld eingeben.',
+mcAdded: 'Eintrag hinzugefügt.', mcSaved: 'Eintrag aktualisiert.', mcDeleted: 'Eintrag gelöscht.',
+mcRecalc: 'Beim Bearbeiten oder Löschen werden Punkte und Sparschwein des Kindes neu berechnet.', mcDupConfirm: '{name} hat diese Aufgabe an dem Tag schon. Trotzdem hinzufügen?',
+mcFixedHere: 'Bei dieser Art von Eintrag lässt sich nur das Datum ändern. Um Punkte zu ändern, lösche ihn und erfasse ihn auf seinem eigenen Bildschirm neu.', mcOriginOnly: 'nur auf seinem Bildschirm'
+},
+zh: {
+navClosing: '月度结算', title_fechamento: '月度结算', sub_fechamento: '可回到任意一周或一个月，修改记录，并查看应付金额。',
+mcWeek: '周', mcMonth: '月', mcToday: '今天', mcPrev: '上一个', mcNext: '下一个',
+mcPayTitle: '发放日', mcPayLabel: '每月发放日', mcPayHint: '已结算的月份在下个月的这一天发放。存钱罐的手动操作不计入。',
+mcSaveDay: '保存日期', mcDaySaved: '发放日已保存。', mcDayInvalid: '请选择 1 到 31 之间的日期。', mcNextPay: '下次发放',
+mcEarned: '收入', mcDeduct: '扣除', mcNet: '期间结余', mcTasksDone: '已完成任务', mcPointsNet: '积分',
+mcPayFor: '{month}的发放', mcPaid: '已发放', mcToPay: '应付', mcRegisterPay: '记录发放', mcPaidFull: '已结清 ✅',
+mcDueOn: '{date} 到期', mcDueToday: '今天到期', mcOverdue: '自 {date} 起逾期',
+mcPayments: '已记录的发放', mcNoPayments: '本月没有发放记录。', mcRemovePay: '删除', mcRemovePayConfirm: '删除这条发放记录吗？',
+mcPayAmount: '发放金额 (R$)', mcPayDate: '发放日期', mcPayNote: '备注（可选）', mcPaySaved: '发放已记录。', mcPayInvalid: '请输入大于零的金额。',
+mcEntries: '本期记录', mcNoEntries: '本期没有记录。', mcAdd: '+ 添加记录', mcEdit: '编辑', mcDelete: '删除',
+mcNewEntry: '新记录', mcEditEntry: '编辑记录', mcKind: '类型', mcKTask: '完成任务', mcKGain: '奖励 (+)', mcKLoss: '扣除 (−)',
+mcTask: '任务', mcDate: '日期', mcNote: '备注', mcDesc: '说明', mcPts: '积分', mcCash: '金额 (R$)', mcChild: '孩子', mcManual: '手动调整', mcSave: '保存',
+mcDeleteConfirm: '删除这条记录吗？积分和金额将被退回。', mcInvalid: '请选择孩子和日期，并填写积分或金额。',
+mcAdded: '记录已添加。', mcSaved: '记录已更新。', mcDeleted: '记录已删除。',
+mcRecalc: '编辑或删除后，孩子的积分和存钱罐会重新计算。', mcDupConfirm: '{name} 当天已有这个任务。仍要添加吗？',
+mcFixedHere: '这类记录只能修改日期。要改积分，请删除后在原来的页面重新记录。', mcOriginOnly: '只能在原页面操作'
+},
+zht: {
+navClosing: '月度結算', title_fechamento: '月度結算', sub_fechamento: '可回到任一週或一個月，修改記錄，並查看應付金額。',
+mcWeek: '週', mcMonth: '月', mcToday: '今天', mcPrev: '上一個', mcNext: '下一個',
+mcPayTitle: '發放日', mcPayLabel: '每月發放日', mcPayHint: '已結算的月份在下個月的這一天發放。存錢筒的手動操作不計入。',
+mcSaveDay: '儲存日期', mcDaySaved: '發放日已儲存。', mcDayInvalid: '請選擇 1 到 31 之間的日期。', mcNextPay: '下次發放',
+mcEarned: '收入', mcDeduct: '扣除', mcNet: '期間結餘', mcTasksDone: '已完成任務', mcPointsNet: '積分',
+mcPayFor: '{month}的發放', mcPaid: '已發放', mcToPay: '應付', mcRegisterPay: '記錄發放', mcPaidFull: '已結清 ✅',
+mcDueOn: '{date} 到期', mcDueToday: '今天到期', mcOverdue: '自 {date} 起逾期',
+mcPayments: '已記錄的發放', mcNoPayments: '本月沒有發放記錄。', mcRemovePay: '刪除', mcRemovePayConfirm: '刪除這筆發放記錄嗎？',
+mcPayAmount: '發放金額 (R$)', mcPayDate: '發放日期', mcPayNote: '備註（選填）', mcPaySaved: '發放已記錄。', mcPayInvalid: '請輸入大於零的金額。',
+mcEntries: '本期記錄', mcNoEntries: '本期沒有記錄。', mcAdd: '+ 新增記錄', mcEdit: '編輯', mcDelete: '刪除',
+mcNewEntry: '新記錄', mcEditEntry: '編輯記錄', mcKind: '類型', mcKTask: '完成任務', mcKGain: '獎勵 (+)', mcKLoss: '扣除 (−)',
+mcTask: '任務', mcDate: '日期', mcNote: '備註', mcDesc: '說明', mcPts: '積分', mcCash: '金額 (R$)', mcChild: '孩子', mcManual: '手動調整', mcSave: '儲存',
+mcDeleteConfirm: '刪除這筆記錄嗎？積分和金額將被退回。', mcInvalid: '請選擇孩子和日期，並填寫積分或金額。',
+mcAdded: '記錄已新增。', mcSaved: '記錄已更新。', mcDeleted: '記錄已刪除。',
+mcRecalc: '編輯或刪除後，孩子的積分和存錢筒會重新計算。', mcDupConfirm: '{name} 當天已有這個任務。仍要新增嗎？',
+mcFixedHere: '這類記錄只能修改日期。要改積分，請刪除後在原來的頁面重新記錄。', mcOriginOnly: '只能在原頁面操作'
+}
+};
+Object.keys(V100_TEXT).forEach(l => { if (I18N[l]) Object.assign(I18N[l], V100_TEXT[l]); });
+
 'use strict';
 /* =====================================================================
    Família em Missão — v70 (versão consolidada)
    Núcleo: utilidades, datas, armazenamento, normalização e migração.
    ===================================================================== */
 
-const APP_VERSION = 99;
+const APP_VERSION = 100;
 const STORE_KEY = 'familiaMissao.v70';
 const LEGACY_KEY = 'familiaMissaoData';
 const LEGACY_NOTES_KEY = 'familiaMissaoPrivateNotesV34';
@@ -20231,6 +20372,7 @@ function initialData() {
       { id: 5, nameKey: 'rewardSpecialToy', cost: 300, icon: '🧸' }
     ],
     history: [], piggyHistory: [], approvals: [], goals: [], achievements: [], behaviorNotes: [], privateNotes: [],
+    paymentDay: 5, payments: [],
     english: { settings: { pointsPer15: 5, testDay: 25, goals: {} }, sessions: [], tests: [] },
     homework: { settings: { pointsPerPage: 2, autoTask: true }, entries: [] },
     games: { settings: { pointsPerWin: 5, maxPerDay: 3 }, wins: [], lastSheets: {} },
@@ -22203,7 +22345,7 @@ async function deleteChild(id) {
   if (S.children.length <= 1) return toast(t('minOneChild'), 'warn');
   if (!(await askConfirm(t('deleteChildConfirm', { name: c.name }), { danger: true, okLabel: t('delete') }))) return;
   S.children = S.children.filter(x => x.id !== id);
-  ['history', 'piggyHistory', 'approvals', 'goals', 'achievements', 'behaviorNotes', 'privateNotes'].forEach(k => { S[k] = S[k].filter(x => x.childId !== id); });
+  ['history', 'piggyHistory', 'approvals', 'goals', 'achievements', 'behaviorNotes', 'privateNotes', 'payments'].forEach(k => { S[k] = S[k].filter(x => x.childId !== id); });
   S.tasks = S.tasks.filter(task => { if (!task.childIds.length) return true; task.childIds = task.childIds.filter(x => x !== id); return task.childIds.length > 0; });
   if (S.theme.childId === id) S.theme = { ...S.theme, name: 'purple', custom: null, childId: null };
   if (S.mode.childId === id) S.mode = { current: 'parent', childId: S.children[0].id };
@@ -23453,6 +23595,274 @@ function tvPreview() {
   box.innerHTML = `<h4>${t('valWeekTitle')}</h4>` + S.children.map(c => { const p = weeklyPotential(c, x => m[x.id] ?? x.points); return `<div class="val-kid" style="--c:${c.accentColor}">${avatar(c, 'sm')}<span>${esc(c.name)}</span><b>${p} ${esc(t('pts'))}</b><small>≈ ${money(p * S.defaultPointValue)}</small></div>`; }).join('') + `<p class="hint">${t('valWeekHint')}</p>`;
 }
 
+/* =====================================================================
+   v100 — Fechamento do mês: voltar no tempo, editar lançamentos e pagar por mês
+   Só responsável. O dinheiro do mês vem do histórico do cofrinho (tarefas, comportamento,
+   juros); movimentos manuais do cofrinho não entram. Pagamentos ficam em S.payments.
+   ===================================================================== */
+ui.mc = { mode: 'month', anchor: new Date(), editId: null };
+const MC_EDITABLE = ['task', 'behavior', 'adjust', 'reward'];
+const MC_AMOUNTS = ['task', 'behavior', 'adjust'];
+const MC_DELETABLE = ['task', 'behavior', 'adjust', 'reward', 'english', 'homework', 'game'];
+const MC_MONEY_SOURCES = ['task', 'behavior', 'interest', 'archive'];
+
+function mcFmt(v) { return toDate(v).toLocaleDateString(locale(), { day: '2-digit', month: '2-digit', year: 'numeric' }); }
+function mcMonthLabel(d) { const l = toDate(d).toLocaleDateString(locale(), { month: 'long', year: 'numeric' }); return l.charAt(0).toUpperCase() + l.slice(1); }
+function mcRange() {
+  const a = toDate(ui.mc.anchor);
+  if (ui.mc.mode === 'week') {
+    const from = keyToDate(weekKey(a)); from.setHours(0, 0, 0, 0);
+    const to = addDays(from, 7);
+    return { from, to, label: mcFmt(from) + ' – ' + mcFmt(addDays(from, 6)) };
+  }
+  const from = new Date(a.getFullYear(), a.getMonth(), 1), to = new Date(a.getFullYear(), a.getMonth() + 1, 1);
+  return { from, to, label: mcMonthLabel(from) };
+}
+function mcIn(iso, r) { const ts = Date.parse(iso); return ts >= r.from.getTime() && ts < r.to.getTime(); }
+function mcPayDay() { return clamp(int(S.paymentDay, 5), 1, 31); }
+/** Vencimento do mês (y, m): o dia de pagamento do mês seguinte (dia 31 vira o último dia de meses curtos). */
+function mcDueDate(y, m) {
+  const ny = m === 11 ? y + 1 : y, nm = (m + 1) % 12, last = new Date(ny, nm + 1, 0).getDate();
+  return new Date(ny, nm, Math.min(mcPayDay(), last), 12);
+}
+function mcNextPayDate() {
+  const now = new Date(); now.setHours(12, 0, 0, 0);
+  for (let i = 0; i < 3; i++) {
+    const base = new Date(now.getFullYear(), now.getMonth() + i, 1), last = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
+    const d = new Date(base.getFullYear(), base.getMonth(), Math.min(mcPayDay(), last), 12);
+    if (dayKey(d) >= dayKey(now)) return d;
+  }
+  return now;
+}
+/** Dinheiro do período vindo do histórico do cofrinho (sem movimentos manuais). */
+function mcMoney(c, inRange) {
+  let earned = 0, deduct = 0;
+  S.piggyHistory.forEach(p => { if (p.childId === c.id && MC_MONEY_SOURCES.includes(p.source) && inRange(p.date)) { if (p.amount > 0) earned += p.amount; else deduct -= p.amount; } });
+  return { earned: round2(earned), deduct: round2(deduct), net: round2(earned - deduct) };
+}
+function mcPaidFor(c, month) { return round2(S.payments.filter(p => p.childId === c.id && p.month === month).reduce((a, p) => a + p.amount, 0)); }
+
+/* ---------- editar lançamento (data, texto, pontos e dinheiro) ---------- */
+function editHistory(id, { dateKey, note, points, cash } = {}) {
+  const h = S.history.find(x => x.id === id); if (!h || !MC_EDITABLE.includes(h.type)) return false;
+  const c = childById(h.childId); if (!c) return false;
+  const notes = S.behaviorNotes.filter(n => n.historyId === h.id);
+  if (dateKey && dateKey !== dayKey(h.date)) {
+    const o = new Date(h.date), d = keyToDate(dateKey); d.setHours(o.getHours(), o.getMinutes(), o.getSeconds(), 0);
+    h.date = d.toISOString();
+    S.piggyHistory.forEach(p => { if (p.historyId === h.id) p.date = h.date; });
+    notes.forEach(n => { n.date = h.date; });
+  }
+  if (note !== undefined && h.type !== 'reward') {
+    if (h.type === 'task') h.note = text(note, 200); else h.description = text(note, 300);
+    notes.forEach(n => { n.text = text(note, 300); });
+  }
+  if (MC_AMOUNTS.includes(h.type)) {
+    if (points !== undefined) {
+      const P = Math.round(points), old = h.points;
+      if (P !== old) {
+        changePoints(c, P - old);
+        if (h.type === 'task') c.xp = Math.max(0, Number(c.xp || 0) - Math.max(0, old) + Math.max(0, P));
+        h.points = P;
+      }
+    }
+    if (cash !== undefined) {
+      const C = round2(cash);
+      if (C !== round2(h.cash)) {
+        const linked = S.piggyHistory.filter(p => p.historyId === h.id);
+        const src = (linked[0] && linked[0].source) || (h.type === 'task' ? 'task' : 'behavior');
+        linked.forEach(p => { c.piggy = round2(Math.max(0, c.piggy - p.amount)); });
+        if (!linked.length && h.cash) c.piggy = round2(Math.max(0, c.piggy - h.cash));
+        S.piggyHistory = S.piggyHistory.filter(p => p.historyId !== h.id);
+        h.cash = C ? addPiggy(c, C, h.type === 'task' ? '' : h.description, src, h.id, h.date) : 0;
+      }
+    }
+    notes.forEach(n => { n.points = Math.abs(h.points); n.cash = Math.abs(h.cash); if (h.points || h.cash) n.type = (h.points < 0 || h.cash < 0) ? 'negative' : 'positive'; });
+  }
+  S.history.sort((x, y) => y.date.localeCompare(x.date));
+  S.piggyHistory.sort((x, y) => y.date.localeCompare(x.date));
+  return true;
+}
+/** Lança, em qualquer data, uma tarefa concluída, um bônus ou um desconto. */
+function addPastEntry({ childId, dateKey, kind, taskId, note, points, cash }) {
+  const c = childById(childId); if (!c || !/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return null;
+  const d = keyToDate(dateKey), iso = d.toISOString();
+  let entry;
+  if (kind === 'task') {
+    const task = taskById(taskId); if (!task) return null;
+    entry = grantTask(c, task, note, iso).entry;
+    if (points !== task.points || round2(cash) !== round2(entry.cash)) editHistory(entry.id, { points, cash });
+  } else {
+    entry = recordBehavior(c.id, kind === 'gain' ? 'positive' : 'negative', note || t('mcManual'), points, cash);
+    editHistory(entry.id, { dateKey });
+  }
+  S.history.sort((x, y) => y.date.localeCompare(x.date));
+  S.piggyHistory.sort((x, y) => y.date.localeCompare(x.date));
+  return entry;
+}
+
+/* ---------- janela de lançamento ---------- */
+function mcOpenEntry(id) {
+  const h = id ? S.history.find(x => x.id === id) : null;
+  if (id && (!h || !MC_EDITABLE.includes(h.type))) return;
+  ui.mc.editId = id || null;
+  const r = mcRange(), today = dayKey();
+  const cid = h ? h.childId : S.children[0].id;
+  const dateVal = h ? dayKey(h.date) : (mcIn(new Date().toISOString(), r) ? today : dayKey(addDays(r.to, -1)));
+  const amounts = !h || MC_AMOUNTS.includes(h.type);
+  const showKind = !h || h.type === 'behavior' || h.type === 'adjust';
+  const showNote = !h || h.type !== 'reward';
+  const kindVal = h ? ((h.points < 0 || h.cash < 0) ? 'loss' : 'gain') : 'task';
+  const noteVal = h ? (h.type === 'task' ? h.note : h.description) : '';
+  Modal.open({
+    id: 'mcModal', title: (h ? '✏️ ' + t('mcEditEntry') : '➕ ' + t('mcNewEntry')),
+    body: `<div class="row2"><div><label for="mcmChild">${t('mcChild')}</label><select id="mcmChild" data-change="mc-sync" ${h ? 'disabled' : ''}>${S.children.map(c => `<option value="${esc(c.id)}" ${c.id === cid ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></div>
+      <div><label for="mcmDate">${t('mcDate')}</label><input id="mcmDate" type="date" value="${dateVal}"></div></div>
+      ${showKind ? `<div class="field"><label for="mcmKind">${t('mcKind')}</label><select id="mcmKind" data-change="mc-sync">${!h ? `<option value="task">${t('mcKTask')}</option>` : ''}<option value="gain" ${kindVal === 'gain' ? 'selected' : ''}>${t('mcKGain')}</option><option value="loss" ${kindVal === 'loss' ? 'selected' : ''}>${t('mcKLoss')}</option></select></div>` : ''}
+      ${!h ? `<div class="field" id="mcmTaskWrap"><label for="mcmTask">${t('mcTask')}</label><select id="mcmTask" data-change="mc-sync"></select></div>` : ''}
+      ${showNote ? `<div class="field"><label for="mcmNote">${t(h && h.type !== 'task' ? 'mcDesc' : 'mcNote')}</label><input id="mcmNote" maxlength="200" value="${esc(noteVal || '')}"></div>` : ''}
+      ${amounts ? `<div class="row2 field"><div><label for="mcmPts">${t('mcPts')}</label><input id="mcmPts" type="number" min="0" step="1" inputmode="numeric" value="${h ? Math.abs(h.points) : 0}"></div>
+        <div><label for="mcmCash">${t('mcCash')}</label><input id="mcmCash" type="number" min="0" step="0.01" inputmode="decimal" value="${h ? Math.abs(h.cash) : 0}"></div></div>` : `<p class="hint">${t('mcFixedHere')}</p>`}
+      <p class="hint">${t('mcRecalc')}</p>`,
+    foot: `<button type="button" class="btn btn-ghost" data-act="close-modal">${t('cancel')}</button><button type="button" class="btn btn-primary" data-act="mc-save">${t('mcSave')}</button>`
+  });
+  if (!h) mcSync();
+}
+/** Atualiza a lista de tarefas e sugere os pontos e o valor da tarefa escolhida. */
+function mcSync() {
+  if (ui.mc.editId || !$('#mcmTask')) return;
+  const c = childById($('#mcmChild').value), kind = $('#mcmKind').value, wrap = $('#mcmTaskWrap');
+  wrap.hidden = kind !== 'task';
+  if (kind !== 'task') return;
+  const prev = $('#mcmTask').value;
+  $('#mcmTask').innerHTML = (c ? tasksForChild(c) : []).map(task => `<option value="${task.id}">${esc(task.icon)} ${esc(taskName(task))}</option>`).join('');
+  if ([...$('#mcmTask').options].some(o => o.value === prev)) $('#mcmTask').value = prev;
+  const task = taskById($('#mcmTask').value);
+  $('#mcmPts').value = task ? task.points : 0; $('#mcmCash').value = task ? taskCash(task) : 0;
+}
+function mcOpenPayment(childId, month, owed) {
+  const c = childById(childId); if (!c) return;
+  ui.mc.pay = { childId, month };
+  Modal.open({
+    id: 'mcPayModal', title: '💵 ' + t('mcRegisterPay') + ' — ' + esc(c.name),
+    body: `<div class="row2"><div><label for="mcpAmount">${t('mcPayAmount')}</label><input id="mcpAmount" type="number" min="0" step="0.01" inputmode="decimal" value="${owed}" autofocus></div>
+      <div><label for="mcpDate">${t('mcPayDate')}</label><input id="mcpDate" type="date" value="${dayKey()}"></div></div>
+      <div class="field"><label for="mcpNote">${t('mcPayNote')}</label><input id="mcpNote" maxlength="120"></div>`,
+    foot: `<button type="button" class="btn btn-ghost" data-act="close-modal">${t('cancel')}</button><button type="button" class="btn btn-primary" data-act="mc-pay-save">${t('mcSave')}</button>`
+  });
+}
+
+/* ---------- ações ---------- */
+Object.assign(CHANGES, { 'mc-sync': () => mcSync() });
+Object.assign(ACTIONS, {
+  'mc-mode': el => { ui.mc.mode = el.dataset.id === 'week' ? 'week' : 'month'; render(); },
+  'mc-step': el => {
+    const n = int(el.dataset.id, 0), a = toDate(ui.mc.anchor);
+    ui.mc.anchor = ui.mc.mode === 'week' ? addDays(a, 7 * n) : new Date(a.getFullYear(), a.getMonth() + n, 1, 12);
+    render();
+  },
+  'mc-today': () => { ui.mc.anchor = new Date(); render(); },
+  'mc-saveday': () => {
+    const v = int($('#mcPayDay').value, 0);
+    if (v < 1 || v > 31) return toast(t('mcDayInvalid'), 'warn');
+    S.paymentDay = v; commit(); toast(t('mcDaySaved'), 'success');
+  },
+  'mc-add': () => mcOpenEntry(null),
+  'mc-edit': el => mcOpenEntry(el.dataset.id),
+  'mc-del': async el => {
+    const h = S.history.find(x => x.id === el.dataset.id); if (!h || !MC_DELETABLE.includes(h.type)) return;
+    if (!(await askConfirm(t('mcDeleteConfirm'), { danger: true, okLabel: t('mcDelete') }))) return;
+    if (undoHistory(h.id)) { commit(); toast(t('mcDeleted')); }
+  },
+  'mc-save': async () => {
+    const id = ui.mc.editId, c = childById($('#mcmChild').value), dateKey = $('#mcmDate').value;
+    if (!c || !/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return toast(t('mcInvalid'), 'warn');
+    const pEl = $('#mcmPts'), cEl = $('#mcmCash'), kEl = $('#mcmKind'), nEl = $('#mcmNote');
+    const pts = pEl ? Math.max(0, int(pEl.value, 0)) : undefined, cash = cEl ? Math.max(0, round2(num(cEl.value))) : undefined;
+    const note = nEl ? text(nEl.value, 200) : undefined, kind = kEl ? kEl.value : 'task';
+    if (id) {
+      const h = S.history.find(x => x.id === id); if (!h) return;
+      const sign = h.type === 'task' ? 1 : (kind === 'loss' ? -1 : 1);
+      editHistory(id, { dateKey, note, ...(pts !== undefined ? { points: sign * pts, cash: sign * cash } : {}) });
+      Modal.close('mcModal'); commit(); return toast(t('mcSaved'), 'success');
+    }
+    if (kind === 'task') {
+      const task = taskById($('#mcmTask').value); if (!task) return toast(t('mcInvalid'), 'warn');
+      const dup = S.history.some(h => h.type === 'task' && h.childId === c.id && h.taskId === task.id && dayKey(h.date) === dateKey);
+      if (dup && !(await askConfirm(t('mcDupConfirm', { name: c.name })))) return;
+      addPastEntry({ childId: c.id, dateKey, kind, taskId: task.id, note, points: pts, cash });
+    } else {
+      if (!pts && !cash) return toast(t('mcInvalid'), 'warn');
+      addPastEntry({ childId: c.id, dateKey, kind, note, points: pts, cash });
+    }
+    Modal.close('mcModal'); commit(); toast(t('mcAdded'), 'success');
+  },
+  'mc-pay': el => mcOpenPayment(el.dataset.child, el.dataset.month, el.dataset.owed),
+  'mc-pay-save': () => {
+    const p = ui.mc.pay, c = p && childById(p.childId), amount = round2(num($('#mcpAmount').value)), dk = $('#mcpDate').value;
+    if (!c) return;
+    if (!(amount > 0)) return toast(t('mcPayInvalid'), 'warn');
+    const d = /^\d{4}-\d{2}-\d{2}$/.test(dk) ? keyToDate(dk) : new Date();
+    S.payments.unshift({ id: uid('pg'), childId: c.id, month: p.month, amount, date: d.toISOString(), note: text($('#mcpNote').value, 120) });
+    S.payments.sort((x, y) => y.date.localeCompare(x.date));
+    Modal.close('mcPayModal'); commit(); toast(t('mcPaySaved'), 'success');
+  },
+  'mc-pay-del': async el => {
+    if (!(await askConfirm(t('mcRemovePayConfirm'), { danger: true, okLabel: t('mcRemovePay') }))) return;
+    S.payments = S.payments.filter(p => p.id !== el.dataset.id); commit();
+  }
+});
+
+/* ---------- a seção ---------- */
+SECTIONS.splice(SECTIONS.findIndex(s => s.id === 'financeiro') + 1, 0, {
+  id: 'fechamento', icon: '🗓️', nav: 'navClosing', child: false,
+  build: () => `<div class="mc-bar"><div class="actions mc-toggle"><button type="button" class="btn btn-soft" data-act="mc-mode" data-id="week">${t('mcWeek')}</button><button type="button" class="btn btn-soft" data-act="mc-mode" data-id="month">${t('mcMonth')}</button></div>
+      <div class="mc-nav"><button type="button" class="btn btn-soft" data-act="mc-step" data-id="-1" aria-label="${esc(t('mcPrev'))}">←</button><h2 id="mcLabel"></h2><button type="button" class="btn btn-soft" data-act="mc-step" data-id="1" aria-label="${esc(t('mcNext'))}">→</button></div>
+      <button type="button" class="btn btn-soft" data-act="mc-today">${t('mcToday')}</button></div>
+    ${card('📅 ' + t('mcPayTitle'), `<div class="row2"><div><label for="mcPayDay">${t('mcPayLabel')}</label><input id="mcPayDay" type="number" min="1" max="31" step="1" inputmode="numeric"></div>
+      <div style="display:flex;align-items:flex-end"><button type="button" class="btn btn-primary" data-act="mc-saveday">${t('mcSaveDay')}</button></div></div><p class="hint" id="mcPayHint"></p>`)}
+    <div class="grid g2 mt" id="mcCards"></div>
+    <div class="mt">${card('💵 ' + t('mcPayments'), '<div id="mcPayments" class="list"></div>')}</div>
+    <div class="mt">${card('🧾 ' + t('mcEntries'), '<div id="mcRows" class="list"></div>',
+      { head: `<div class="actions"><button type="button" class="btn btn-primary" data-act="mc-add">${t('mcAdd')}</button></div>` })}</div>`,
+  update() {
+    const r = mcRange(), a = toDate(ui.mc.anchor), anchorMonth = monthKey(a);
+    $('#mcLabel').textContent = r.label;
+    $$('.mc-toggle .btn').forEach(b => b.classList.toggle('on', b.dataset.id === ui.mc.mode));
+    const day = $('#mcPayDay'); if (document.activeElement !== day) day.value = mcPayDay();
+    $('#mcPayHint').textContent = t('mcPayHint') + ' · ' + t('mcNextPay') + ': ' + mcFmt(mcNextPayDate());
+    const due = mcDueDate(a.getFullYear(), a.getMonth()), todayKey = dayKey();
+    $('#mcCards').innerHTML = S.children.map(c => {
+      const inR = iso => mcIn(iso, r), m = mcMoney(c, inR);
+      const mine = S.history.filter(h => h.childId === c.id && h.type !== 'archive' && inR(h.date));
+      const pts = mine.reduce((s, h) => s + h.points, 0), tasks = mine.filter(h => h.type === 'task').length;
+      const month = mcMoney(c, iso => monthKey(iso) === anchorMonth), paid = mcPaidFor(c, anchorMonth), owed = Math.max(0, round2(month.net - paid));
+      const dk = dayKey(due);
+      const badge = owed <= 0 ? `<span class="mc-badge ok">${t('mcPaidFull')}</span>` : dk < todayKey ? `<span class="mc-badge late">${t('mcOverdue', { date: mcFmt(due) })}</span>` : dk === todayKey ? `<span class="mc-badge soon">${t('mcDueToday')}</span>` : `<span class="mc-badge">${t('mcDueOn', { date: mcFmt(due) })}</span>`;
+      const row = (l, v) => `<div class="mc-row"><span>${l}</span><span>${v}</span></div>`;
+      return `<div class="card" style="--c:${c.accentColor}"><div class="child-head" style="margin-bottom:10px">${avatar(c)}<div><h3 style="color:${c.accentColor}">${esc(c.name)}</h3></div></div>
+        ${row(t('mcEarned'), `<span class="mc-pos">+${money(m.earned)}</span>`)}${row(t('mcDeduct'), `<span class="mc-neg">−${money(m.deduct)}</span>`)}${row(t('mcNet'), `<strong>${money(m.net)}</strong>`)}
+        ${row(t('mcPointsNet'), signed(pts))}${row(t('mcTasksDone'), tasks)}
+        <hr style="border:0;border-top:1px solid var(--line);margin:10px 0">
+        ${row(t('mcPayFor', { month: '<b>' + esc(mcMonthLabel(a)) + '</b>' }), '')}${row(t('mcPaid'), money(paid))}
+        <div class="mc-due">${t('mcToPay')}: ${money(owed)}</div>${badge}
+        ${owed > 0 ? `<div style="margin-top:10px"><button type="button" class="btn btn-primary" data-act="mc-pay" data-child="${esc(c.id)}" data-month="${anchorMonth}" data-owed="${owed.toFixed(2)}">${t('mcRegisterPay')}</button></div>` : ''}</div>`;
+    }).join('');
+    const pays = S.payments.filter(p => p.month === anchorMonth);
+    $('#mcPayments').innerHTML = pays.length ? pays.map(p => { const c = childById(p.childId); return `<div class="item"><div class="meta">${c ? avatar(c, 'sm') : ''}<div><strong>${esc(c ? c.name : '—')}</strong><div class="sub">${esc(mcFmt(p.date))}${p.note ? ' — ' + esc(p.note) : ''}</div></div></div><div class="right"><span class="pill money">${money(p.amount)}</span><button type="button" class="btn btn-soft btn-sm" data-act="mc-pay-del" data-id="${esc(p.id)}">${t('mcRemovePay')}</button></div></div>`; }).join('') : emptyBox(t('mcNoPayments'));
+    const rows = S.history.filter(h => h.type !== 'archive' && mcIn(h.date, r));
+    $('#mcRows').innerHTML = rows.length ? rows.map(h => {
+      const c = childById(h.childId);
+      const edit = MC_EDITABLE.includes(h.type) ? `<button type="button" class="btn btn-soft btn-sm" data-act="mc-edit" data-id="${esc(h.id)}">${t('mcEdit')}</button>` : '';
+      const del = MC_DELETABLE.includes(h.type) ? `<button type="button" class="btn btn-danger btn-sm" data-act="mc-del" data-id="${esc(h.id)}">${t('mcDelete')}</button>` : `<span class="hint">${t('mcOriginOnly')}</span>`;
+      const cashPill = h.cash ? `<span class="pill ${h.cash > 0 ? 'money' : 'bad'}">${signedMoney(h.cash)}</span>` : '';
+      return `<div class="item mc-item"><div class="meta">${c ? avatar(c, 'sm') : ''}<div><strong>${esc(childName(h.childId, h.childName))} · ${esc(mcFmt(h.date))}</strong><div class="sub">${esc(historyText(h))}</div></div></div>
+        <div class="right"><span class="pill ${h.points < 0 ? 'bad' : ''}">${signed(h.points)}</span>${cashPill}${edit}${del}</div></div>`;
+    }).join('') : emptyBox(t('mcNoEntries'));
+  }
+});
+NAV_GROUPS.find(g => g.key === 'ngMoney').ids.push('fechamento');
+
 Object.assign(ACTIONS, {
   'q-child': el => { ui.qChild = el.dataset.id; render(); },
   'q-week': el => { const v = int(el.dataset.id, 0); ui.qWeek = v === 0 ? 0 : (ui.qWeek || 0) + v; render(); },
@@ -24186,6 +24596,14 @@ function normalizeExtras(raw, d, mapChild) {
   d.routines.done = (Array.isArray(rt.done) ? rt.done : []).map(x => { if (!x || typeof x !== 'object') return null; const childId = mapChild(x.childId); if (!childId || !['morning', 'night'].includes(x.kind) || !/^\d{4}-\d{2}-\d{2}$/.test(x.day)) return null; return { id: `${childId}_${x.day}_${x.kind}`, childId, day: x.day, kind: x.kind, steps: Array.isArray(x.steps) ? x.steps.filter(s => ROUTINE_STEPS[s]).slice(0, 14) : [], historyId: x.historyId ? cleanId(x.historyId) : null }; }).filter(Boolean).slice(-1500);
   // agenda
   d.events = (Array.isArray(raw.events) ? raw.events : []).map(e => { if (!e || typeof e !== 'object' || !text(e.title, 80) || !/^\d{4}-\d{2}-\d{2}$/.test(e.day)) return null; return { id: cleanId(e.id) || uid('ev'), day: e.day, time: /^\d{2}:\d{2}$/.test(e.time || '') ? e.time : '', title: text(e.title, 80), kind: EVENT_KINDS[e.kind] ? e.kind : 'other', childIds: Array.isArray(e.childIds) ? [...new Set(e.childIds.map(mapChild).filter(Boolean))] : [], yearly: !!e.yearly }; }).filter(Boolean).slice(0, 1000);
+  // pagamento mensal (v100)
+  d.paymentDay = clamp(int(raw.paymentDay, 5), 1, 31);
+  d.payments = (Array.isArray(raw.payments) ? raw.payments : []).map((p, i) => {
+    if (!p || typeof p !== 'object') return null;
+    const childId = mapChild(p.childId), amount = round2(num(p.amount));
+    if (!childId || !/^\d{4}-\d{2}$/.test(String(p.month)) || !(amount > 0)) return null;
+    return { id: cleanId(p.id) || `pg${i}x${Date.parse(p.date) || 0}`, childId, month: String(p.month), amount, date: safeIso(p.date), note: text(p.note, 120) };
+  }).filter(Boolean).sort((x, y) => y.date.localeCompare(x.date)).slice(0, 5000);
 }
 
 /* ---------- cofrinho com três potes ---------- */
